@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217s" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217s" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217t" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217t" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -559,7 +559,10 @@ function baseImg(z,load){
   const dk=C.dark&&b.dark,key=dk?'imgD':'img';
   if(!b[key]){
     if(!load)return null;
-    const im=new Image();im.decoding='async';im.onload=()=>{S.baseLoading=false;draw()};im.src=(dk?b.dark:b.file)+'?v='+DATA_V;b[key]=im;
+    const im=new Image(),src=(dk?b.dark:b.file)+'?v='+DATA_V;im.decoding='async';im.onload=()=>{S.baseLoading=false;draw()};
+    /* a failed download (flaky mobile network, brief server error) must not leave the map blank: retry with backoff */
+    im.onerror=()=>{const n=(b[key+'N']||0)+1;b[key+'N']=n;if(n>5)toast('Map images could not load. Check your connection, then reload the page.');else setTimeout(()=>{if(b[key]===im){b[key]=null;baseImg(z,true);draw()}},Math.min(15000,1000*n*n))};
+    im.src=src;b[key]=im;
   }
   const im=b[key];
   if(!im.complete||!im.naturalWidth){if(load)S.baseLoading=true;return null}
@@ -1169,10 +1172,15 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217s';
+const DATA_V='20261217t';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
-Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
-  Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
+function loadBasemap(n){
+  fetch('basemap.json?v='+DATA_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(bm=>{Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}});draw()})
+    .catch(()=>{if(n<6)setTimeout(()=>loadBasemap(n+1),Math.min(15000,1000*(n+1)**2))});
+}
+addEventListener('online',()=>{if(!Object.keys(BASE).length)loadBasemap(0);for(const z in BASE)for(const k of ['img','imgD']){const im=BASE[z][k];if(im&&im.complete&&!im.naturalWidth){BASE[z][k]=null;BASE[z][k+'N']=0}}draw()});
+Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json())]).then(([tracks])=>{
+  loadBasemap(0);
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
   $('pl').textContent=mobile()?`Search ${tracks.length} routes`:'Routes';
   $('sub').textContent=`${tracks.length} routes · ${POIS.length} landmarks · Babakan Madang, Bogor`;
