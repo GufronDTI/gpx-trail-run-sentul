@@ -1,38 +1,40 @@
 # GPX Trail Run Sentul
 
-Penampil rute trail run di perbukitan Sentul (Babakan Madang, Bogor): 78 jalur GPX di atas peta topografi, dengan profil elevasi, penanda tiap 1 km, rincian per km, dan unduh GPX per rute.
+A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 78 GPX tracks on a topographic map, with elevation profiles, 1 km markers, per-km splits and a GPX download for each route.
 
-Situs: https://gufrondti.github.io/gpx-trail-run-sentul/
+Live site: https://gufrondti.github.io/gpx-trail-run-sentul/
 
-Jalankan lokal: klik dua kali `Jalankan-Peta-GPX.bat` (butuh Python), lalu buka http://localhost:8765/. Situs ada di folder `docs/` (HTML, JavaScript, dan data statis, tanpa server).
+Run it locally: double-click `Run-GPX-Trail-Run-Sentul.bat` (needs Python), then open http://localhost:8765/. The site lives in the `docs/` folder (HTML, JavaScript and static data, no server code).
 
-## Isi
+## What is on the map
 
-| Kelompok | Isi |
+| Group | Contents |
 |---|---|
-| Dari Abah Donny | Dua GPX Sentul Ultra yang start dari Tanjakan Abah Donny |
-| Event dan course resmi | SGP100 2025 dan 2026, UI Trail Race 2024 dan 2025, Lintas Sentul 2026, Midnite Trail Run 2025, DigiTrail Camp 2026, Sentul Pandemic Ultra (SPU100, SPU70, 7 segmen), GP100 2025 25K (Gede Pangrango, di luar Sentul) |
-| Latihan dan jaringan Sentul Ultra | 26 segmen jalur dan 6 rute latihan 10K sampai 35K |
-| Rekaman komunitas | Komoot, Wikiloc, Gaia GPS (area Cisadon dan Rawa Gede), dan dua GPX yang dibagikan terbuka di Threads oleh @agus_tom |
+| From Abah Donny | Two Sentul Ultra GPX files that start at the foot of the Abah Donny climb |
+| Events and official courses | SGP100 2025 and 2026, UI Trail Race 2024 and 2025, Lintas Sentul 2026, Midnite Trail Run 2025, DigiTrail Camp 2026, Sentul Pandemic Ultra (SPU100, SPU70 and 7 segments), GP100 2025 25K (Gede Pangrango, outside Sentul) |
+| Sentul Ultra training and network | 24 trail segments and 6 training routes from 10K to 35K |
+| Community recordings | Komoot, Wikiloc, Gaia GPS (Cisadon and Rawa Gede area) and two GPX files that @agus_tom shares openly on Threads |
 
-Titik penting: Start Abah Donny, Gunung Pancar, TWA Gunung Pancar, Paniisan, Pondok Pemburu, Desa Cisadon, Garuda Farm, Curug Cibingbin, Sentul Nirwana, dan Situ Rawa Gede. Klik satu titik lalu "Tampilkan hanya rute ini" untuk melihat rute yang melewatinya.
+Landmarks: Start Abah Donny, Gunung Pancar, TWA Gunung Pancar, Paniisan, Pondok Pemburu, Desa Cisadon, Garuda Farm, Curug Cibingbin, Sentul Nirwana and Situ Rawa Gede. Tap a landmark, then "Show only these routes", to see the routes that pass it.
 
-## Unduh GPX
+## GPX download
 
-Tombol "Unduh GPX" membuat file langsung di browser dari data jalur situs ini. File hasilnya berisi nama rute, tautan dan nama sumber aslinya, serta titik jalur dengan elevasi (tanpa waktu). Jalurnya sudah disederhanakan (toleransi 4 sampai 8 m), jadi bukan salinan persis file aslinya. Untuk file asli, tombol "Sumber" membuka halaman sumbernya.
+The "Download GPX" button builds the file in your browser from this site's track data. The file contains the route name, a link and the name of the original source, and the track points with elevation (no timestamps). Tracks are simplified (4 to 8 m tolerance), so they are not exact copies of the original files. The "Source" button opens the original page.
 
-Jalur Komoot, Wikiloc, Gaia GPS, TraceDeTrail, dan Threads adalah milik pengunggahnya. Kalau kamu pemilik rute dan ingin rutenya dihapus dari situs ini, hapus entri rute itu dari `docs/tracks.json` atau buka issue di repositori ini.
+Tracks from Komoot, Wikiloc, Gaia GPS, TraceDeTrail and Threads belong to the people who recorded them. If you own a route and want it removed, delete its entry from `docs/tracks.json` or open an issue in this repository.
 
-## Sumber data dan kredit
+Trail conditions change (stream crossings, fallen trees, closures). Check them before you run, and do not rely on a downloaded track as your only navigation.
 
-- Sentul Ultra Trail Running Academy: [rute jalur](https://www.sentulultratrailrunningacademy.com/gpxroutes.php), [rute latihan](https://www.sentulultratrailrunningacademy.com/gpxtraining.php), [Sentul Pandemic Ultra](https://www.sentulultratrailrunningacademy.com/mapspu.php).
-- Course event lewat [TraceDeTrail](https://tracedetrail.fr/) (data ITRA): SGP100, UI Trail Race, Lintas Sentul, Midnite Trail Run, DigiTrail Camp. Course GP100 dari [F-One Sport](https://fonesport.id/GP100-2025/course-map). UI Trail Race 2025 juga dari folder Drive yang dibagikan di Threads.
-- Komunitas: [Komoot](https://www.komoot.com/highlight/7230055), [Wikiloc](https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur), [Gaia GPS](https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/), Threads @agus_tom (file Google Drive yang ia bagikan terbuka).
-- Peta dasar: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, SRTM, gaya peta © [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). File `docs/base*.jpg` adalah potongan peta itu dan memakai lisensi yang sama.
-- Koordinat titik penting: OpenStreetMap dan Google Maps. Titik bertanda "Perkiraan" hanya penanda umum.
+## Sources and credits
 
-Jarak dan tanjakan tiap aplikasi bisa berbeda untuk rute yang sama. Angka di sini dihitung dari titik GPX, kecuali rute event (ITRA), Komoot, dan Gaia yang memakai angka dari sumbernya.
+- Sentul Ultra Trail Running Academy: [trail routes](https://www.sentulultratrailrunningacademy.com/gpxroutes.php), [training routes](https://www.sentulultratrailrunningacademy.com/gpxtraining.php), [Sentul Pandemic Ultra](https://www.sentulultratrailrunningacademy.com/mapspu.php).
+- Event courses via [TraceDeTrail](https://tracedetrail.fr/) (ITRA data): SGP100, UI Trail Race, Lintas Sentul, Midnite Trail Run, DigiTrail Camp. GP100 course from [F-One Sport](https://fonesport.id/GP100-2025/course-map). UI Trail Race 2025 files also from the Drive folder shared on Threads.
+- Community: [Komoot](https://www.komoot.com/highlight/7230055), [Wikiloc](https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur), [Gaia GPS](https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/), Threads @agus_tom (Google Drive files shared openly).
+- Basemap: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, SRTM, map style © [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). The `docs/base*.jpg` files are cut from that map and use the same licence.
+- Landmark coordinates: OpenStreetMap and Google Maps. Points marked "Approximate" are general markers only.
 
-## Lisensi
+Distance and climb differ between apps for the same route. Figures here are computed from the GPX points, except event (ITRA), Komoot and Gaia routes, which use the source's own figures.
 
-Kode (`docs/index.html`, `Jalankan-Peta-GPX.bat`): MIT, lihat `LICENSE`. Data jalur dan peta dasar mengikuti lisensi sumbernya masing-masing.
+## Licence
+
+Code (`docs/index.html`, `Run-GPX-Trail-Run-Sentul.bat`): MIT, see `LICENSE`. Track data and the basemap follow the licences of their sources.

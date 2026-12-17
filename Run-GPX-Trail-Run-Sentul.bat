@@ -6,25 +6,25 @@ set "URL=http://localhost:%PORT%/"
 set "DIR=%~dp0docs"
 
 if not exist "%DIR%\index.html" (
-  echo Folder docs atau index.html tidak ditemukan di: %DIR%
+  echo The docs folder or index.html was not found in: %DIR%
   pause
   exit /b 1
 )
 
 where python >nul 2>nul
 if errorlevel 1 (
-  echo Python tidak ditemukan. Pasang Python dari https://www.python.org/downloads/ lalu jalankan file ini lagi.
+  echo Python was not found. Install it from https://www.python.org/downloads/ and run this file again.
   pause
   exit /b 1
 )
 
-rem Jalankan server hanya jika port belum dipakai
+rem Start the server only if the port is not already in use
 netstat -ano | findstr /r /c:":%PORT% .*LISTENING" >nul
 if errorlevel 1 (
-  echo Menjalankan server lokal di %URL%
-  start "Server GPX Trail Run Sentul (tutup jendela ini untuk berhenti)" /min cmd /c python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
+  echo Starting local server at %URL%
+  start "GPX Trail Run Sentul server (close this window to stop)" /min cmd /c python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
 ) else (
-  echo Port %PORT% sudah aktif, memakai server yang ada.
+  echo Port %PORT% is already active, using the existing server.
 )
 
 timeout /t 2 /nobreak >nul
@@ -37,10 +37,10 @@ if not exist "%CHROME%" set "CHROME=%LocalAppData%\Google\Chrome\Application\chr
 if exist "%CHROME%" (
   start "" "%CHROME%" "%URL%"
 ) else (
-  echo Chrome tidak ditemukan, membuka browser bawaan.
+  echo Chrome was not found, opening the default browser.
   start "" "%URL%"
 )
-echo Peta dibuka di %URL%
-echo Untuk berhenti, tutup jendela "Server GPX Trail Run Sentul" di taskbar.
+echo Map opened at %URL%
+echo To stop, close the "GPX Trail Run Sentul server" window in the taskbar.
 timeout /t 4 >nul
 endlocal
