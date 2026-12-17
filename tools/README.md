@@ -1,0 +1,8 @@
+# Data tools
+
+These scripts built `docs/tracks.json` and the basemap images. They are kept for reproducibility, not as a polished pipeline.
+
+- `build_tracks.py`: reads raw point files (`raw/*.json`, each a list of `[lat, lon, ele]`), smooths elevation, simplifies the line (Douglas-Peucker, 4 to 8 m), computes distance, climb and descent, and writes the merged `tracks.json`. Edit the paths at the top and the `SU`, `itra()` and `mk()` calls to add a route.
+- `make_basemap_tiles.py`: downloads OpenTopoMap tiles for the bounding boxes in the script, stitches them into one image per zoom level and writes `basemap.json`. Use few tiles and a descriptive User-Agent, as the tile server's usage policy asks.
+
+Raw inputs came from the sources listed in the README (Sentul Ultra GPX pages, TraceDeTrail ITRA traces, public Gaia GPS track pages, public Drive folders). Convert the stitched JPEGs to WebP after running the tile script.

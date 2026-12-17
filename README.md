@@ -4,6 +4,8 @@ A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 78 GP
 
 Live site: https://gufrondti.github.io/gpx-trail-run-sentul/
 
+Data and map scripts are in `tools/`. The site works offline after the first visit (service worker).
+
 Run it locally: double-click `Run-GPX-Trail-Run-Sentul.bat` (needs Python), then open http://localhost:8765/. The site lives in the `docs/` folder (HTML, JavaScript and static data, no server code).
 
 ## What is on the map
@@ -30,7 +32,7 @@ Trail conditions change (stream crossings, fallen trees, closures). Check them b
 - Sentul Ultra Trail Running Academy: [trail routes](https://www.sentulultratrailrunningacademy.com/gpxroutes.php), [training routes](https://www.sentulultratrailrunningacademy.com/gpxtraining.php), [Sentul Pandemic Ultra](https://www.sentulultratrailrunningacademy.com/mapspu.php).
 - Event courses via [TraceDeTrail](https://tracedetrail.fr/) (ITRA data): SGP100, UI Trail Race, Lintas Sentul, Midnite Trail Run, DigiTrail Camp. GP100 course from [F-One Sport](https://fonesport.id/GP100-2025/course-map). UI Trail Race 2025 files also from the Drive folder shared on Threads.
 - Community: [Komoot](https://www.komoot.com/highlight/7230055), [Wikiloc](https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur), [Gaia GPS](https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/), Threads @agus_tom (Google Drive files shared openly).
-- Basemap: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, SRTM, map style © [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). The `docs/base*.jpg` files are cut from that map and use the same licence.
+- Basemap: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, SRTM, map style © [OpenTopoMap](https://opentopomap.org) (CC-BY-SA). The `docs/base*.webp` files are cut from that map and use the same licence.
 - Landmark coordinates: OpenStreetMap and Google Maps. Points marked "Approximate" are general markers only.
 
 Distance and climb differ between apps for the same route. Figures here are computed from the GPX points, except event (ITRA), Komoot and Gaia routes, which use the source's own figures.

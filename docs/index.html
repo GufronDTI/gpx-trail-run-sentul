@@ -8,6 +8,8 @@
 <meta property="og:title" content="GPX Trail Run Sentul">
 <meta property="og:description" content="78 trail run routes around Abah Donny, Gunung Pancar, Cisadon and Rawa Gede on a topographic map. Elevation profile, 1 km markers, GPX download.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,8 +17,8 @@
 /* Layout idea: route list on the left, topographic map in the middle, elevation profile under the map. On phones the list becomes a drawer and the detail panel a bottom sheet. */
 :root{
   --bg:#eef1ec; --panel:#fafbf8; --ink:#16231c; --muted:#5a685f; --line:#d3dacf;
-  --abah:#d9480f; --sentul:#17776f; --ui:#6f4fa3; --kom:#b5246b; --focus:#1c6fd1;
-  --g0:#4a8fc7; --g1:#5aa469; --g2:#c2a91f; --g3:#e0892b; --g4:#cf3b2e;
+  --abah:#1d232a; --sentul:#17776f; --ui:#6f4fa3; --kom:#b5246b; --focus:#1c6fd1;
+  --g0:#3a7fc0; --g1:#2e8a4f; --g2:#a8780a; --g3:#d4691a; --g4:#c42b2b;
   --font-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
@@ -25,14 +27,14 @@
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --bg:#0e1612; --panel:#15201a; --ink:#e6eee8; --muted:#93a399; --line:#27352c;
-    --abah:#ff8a4c; --sentul:#4fc3b5; --ui:#b79cf0; --kom:#ff7ab0; --focus:#6cb0ff;
+    --abah:#f1f4f2; --sentul:#4fc3b5; --ui:#b79cf0; --kom:#ff7ab0; --focus:#6cb0ff;
     --g0:#6fb0e6; --g1:#6fbf82; --g2:#d8c444; --g3:#f0a04a; --g4:#ff6a5c;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0e1612; --panel:#15201a; --ink:#e6eee8; --muted:#93a399; --line:#27352c;
-  --abah:#ff8a4c; --sentul:#4fc3b5; --ui:#b79cf0; --kom:#ff7ab0; --focus:#6cb0ff;
+  --abah:#f1f4f2; --sentul:#4fc3b5; --ui:#b79cf0; --kom:#ff7ab0; --focus:#6cb0ff;
   --g0:#6fb0e6; --g1:#6fbf82; --g2:#d8c444; --g3:#f0a04a; --g4:#ff6a5c;
   color-scheme:dark;
 }
@@ -52,12 +54,12 @@ button{cursor:pointer}
 .search{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 .search::placeholder{color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;min-height:32px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:12.5px;font-weight:500}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:13px;font-weight:500}
 .chip[aria-pressed="false"]{opacity:.5;text-decoration:line-through}
 .chip i{width:14px;height:4px;border-radius:2px;display:inline-block}
 .chip small{color:var(--muted);font-family:var(--font-mono);font-size:11px}
 .sortrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-.sortrow select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.sortrow select,.fsel select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 8px;min-height:36px}
 .list{overflow:auto;flex:1;min-height:0;padding:4px 8px 16px}
 .grp{margin:14px 8px 4px;font:600 12px/1.2 var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .row{display:grid;grid-template-columns:10px minmax(0,1fr) 64px;align-items:center;gap:10px;width:100%;padding:8px 8px;min-height:48px;text-align:left;background:none;border:1px solid transparent;border-radius:8px}
@@ -68,8 +70,36 @@ button{cursor:pointer}
 .row .st{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .row svg{width:64px;height:22px;display:block}
 .empty{padding:20px 16px;color:var(--muted)}
-.side-foot{border-top:1px solid var(--line);padding:10px 16px;font-size:11.5px;color:var(--muted)}
-.side-foot a{color:inherit}
+.about{border-top:1px solid var(--line);padding:0 16px;font-size:12px;color:var(--muted)}
+.about>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none;opacity:.8}
+.about>summary::-webkit-details-marker{display:none}
+.about>summary::after{content:"+";margin-left:auto;font-size:14px}
+.about[open]>summary::after{content:"\2212"}
+.about .ab{padding:0 0 12px;line-height:1.5}
+.about a{color:inherit;display:inline-block;padding:3px 0}
+.about p{margin:0 0 8px}
+.filters{display:flex;flex-direction:column;gap:8px}
+.fdet>summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:13px;font-weight:600;list-style:none}
+.fdet>summary::-webkit-details-marker{display:none}
+.fdet>summary::after{content:"+";margin-left:auto}
+.fdet[open]>summary::after{content:"\2212"}
+.fdet .picks{margin-bottom:8px}
+.about .ab{max-height:34vh;overflow:auto}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.fsel{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.fsel select{flex:1;min-width:0;color:var(--ink)}
+.picks{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.picks::-webkit-scrollbar{display:none}
+.picks .chip{flex:none;border-style:dashed}
+.picks small{color:var(--muted);font-size:12px;align-self:center;flex:none}
+.linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;padding:6px 4px;min-height:36px;font-size:12px}
+.toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;max-width:calc(100% - 32px);background:var(--ink);color:var(--panel);padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.3)}
+.tip1{position:absolute;left:12px;top:64px;z-index:5;width:min(300px,calc(100% - 84px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.2);display:flex;gap:10px;align-items:flex-start}
+.tip1 button{flex:none;border:0;background:none;font-size:20px;line-height:1;min-width:36px;min-height:36px}
+.stats dt,.legend .sn,.legend .note,.pop .acc,.pop .h,.row .st,.tw th,.badge,.chip small,.ser>summary small,.legend summary{font-size:12px}
+.attr{font-size:11px}
 
 .main{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
 .mapwrap{position:relative;min-height:0;background:var(--bg);overflow:hidden}
@@ -161,6 +191,10 @@ button{cursor:pointer}
   .tog,.btn{min-height:44px}
   .chip{min-height:40px;font-size:13.5px}
   .row{min-height:56px}
+  .chips,.seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chips::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+  .chip,.seg button{flex:none}
+  .side-head{gap:8px;padding:12px 14px 10px}
   .row .nm{font-size:14.5px}
   .row .st{font-size:12px}
   .ctl.tl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -185,7 +219,10 @@ button{cursor:pointer}
   .fab{display:inline-flex}
   .ctl.tl{max-width:calc(100% - 64px)}
   .detail h2{font-size:18px}
-  #prof,.hint{height:120px}
+  #prof,.hint{height:140px}
+  .prof.full #prof{height:210px}
+  .prof.full .tw{max-height:36vh}
+  .grab{height:34px}
   .legend{bottom:8px;left:8px}
   .stats dd{font-size:13.5px}
   .prof{padding:8px 12px 6px}
@@ -204,10 +241,22 @@ button{cursor:pointer}
       <input id="q" class="search" type="search" placeholder="Search routes, e.g. Paniisan" aria-label="Search routes" autocomplete="off">
       <div class="chips" id="gchips"></div>
       <div class="viabar" id="viabar" hidden></div>
+      <details class="fdet" id="fdet" open><summary>Quick picks and filters</summary>
+      <div class="picks" id="picks" aria-label="Quick picks"></div>
+      <div class="filters">
+        <div class="seg" id="distSeg" role="group" aria-label="Distance"></div>
+        <label class="fsel">Start <select id="startSel" aria-label="Start point"></select></label>
+      </div>
+      </details>
       <div class="sortrow"><span id="count"></span><label>Sort <select id="sort"><option value="def">Group</option><option value="dist">Longest</option><option value="gain">Most climbing</option></select></label></div>
     </div>
     <div class="list" id="list"></div>
-    <div class="side-foot">Sources: <a href="https://www.sentulultratrailrunningacademy.com/gpxroutes.php" target="_blank" rel="noopener">Sentul Ultra Trail Running Academy</a>, the UI Trail Race 2025 Drive folder from a <a href="https://www.threads.com/@anggriawan_s/post/DSj1FF7ERs3/" target="_blank" rel="noopener">Threads post by @anggriawan_s</a>, <a href="https://www.komoot.com/highlight/7230055" target="_blank" rel="noopener">Komoot</a>, <a href="https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur" target="_blank" rel="noopener">Wikiloc</a>, <a href="https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/" target="_blank" rel="noopener">Gaia GPS</a>, <a href="https://tracedetrail.fr/en/event/sentul-gede-pangrango-100-ultra-2026" target="_blank" rel="noopener">TraceDeTrail</a> and <a href="https://fonesport.id/GP100-2025/course-map" target="_blank" rel="noopener">F-One Sport</a>. Tracks are simplified (4 to 8 m tolerance). Distance and climb for event (ITRA), Komoot and Gaia routes use the figures from the source. Trail conditions change: check them before you run.</div>
+    <details class="about" id="about"><summary>About, sources and disclaimer</summary><div class="ab">
+      <p>Trail conditions change (stream crossings, fallen trees, closures). Check them before you run, and do not rely on a downloaded track as your only navigation. Tracks are simplified (4 to 8 m tolerance). Distance and climb for event (ITRA), Komoot and Gaia routes use the source's figures; the rest are computed from the GPX points. Data compiled 2026-12-17.</p>
+      <p>Sources: <a href="https://www.sentulultratrailrunningacademy.com/gpxroutes.php" target="_blank" rel="noopener">Sentul Ultra</a>, <a href="https://tracedetrail.fr/en/event/sentul-gede-pangrango-100-ultra-2026" target="_blank" rel="noopener">TraceDeTrail</a> (ITRA), <a href="https://fonesport.id/GP100-2025/course-map" target="_blank" rel="noopener">F-One Sport</a>, <a href="https://www.threads.com/@anggriawan_s/post/DSj1FF7ERs3/" target="_blank" rel="noopener">UI Trail Race (Threads)</a>, <a href="https://www.komoot.com/highlight/7230055" target="_blank" rel="noopener">Komoot</a>, <a href="https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur" target="_blank" rel="noopener">Wikiloc</a>, <a href="https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/" target="_blank" rel="noopener">Gaia GPS</a>, Threads @agus_tom.</p>
+      <p>Tracks recorded by other people belong to them. <a href="https://github.com/GufronDTI/gpx-trail-run-sentul/issues/new?title=Route%20report" target="_blank" rel="noopener">Report or request removal of a route</a> · <a href="https://github.com/GufronDTI/gpx-trail-run-sentul" target="_blank" rel="noopener">Source code</a></p>
+    </div></details>
+    
   </aside>
 
   <main class="main">
@@ -215,7 +264,7 @@ button{cursor:pointer}
       <canvas id="map" tabindex="0" role="application" aria-label="Trail route map. Drag to pan, scroll to zoom. Arrow keys pan, plus and minus zoom, zero fits all routes."></canvas>
       <div class="ctl tl">
         <button class="tog fab" id="openList" type="button"><span aria-hidden="true">☰</span> Routes</button>
-        <button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span>Basemap</button>
+        <button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span><span id="tBaseT">Map</span></button>
         <button class="tog" id="tPoi" type="button" aria-pressed="true"><span class="sw"></span>Landmarks</button>
       </div>
       <div class="ctl tr">
@@ -223,12 +272,14 @@ button{cursor:pointer}
         <button class="ibtn" id="zout" type="button" aria-label="Zoom out">−</button>
         <button class="ibtn" id="zall" type="button" aria-label="Fit all routes" title="Fit all" style="font-size:15px">⤢</button>
       </div>
-      <details class="legend" id="legend" open>
+      <details class="legend" id="legend">
         <summary>Legend</summary>
         <div class="lb" id="lbody"></div>
       </details>
       <div class="attr" id="attr">Basemap © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, SRTM · style © <a href="https://opentopomap.org" target="_blank" rel="noopener">OpenTopoMap</a> (CC-BY-SA)</div>
       <div class="tip" id="tip" hidden></div>
+      <div class="toast" id="toast" role="status" hidden></div>
+      <div class="tip1" id="tip1" hidden><span>Tap a route line to see its profile and download it. Tap a landmark to show only the routes through it.</span><button type="button" id="tip1x" aria-label="Dismiss tip">×</button></div>
       <div class="pop" id="pop" hidden></div>
     </section>
     <section class="prof" id="profsec" aria-label="Elevation profile">
@@ -270,10 +321,12 @@ const km=m=>fmt(m/1000,m<10000?2:1)+' km';
 const $=id=>document.getElementById(id);
 
 /* ---------- state ---------- */
-const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
+const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
   view:{cx:0,cy:0,ppm:0.15},w:0,h:0,dpr:1,hover:null,hoverPoi:null,cursorD:null,popup:null,q:'',sort:'def'};
 let C={},reliefCv=null,reliefData=null,raf=0,fitBox=null;const BASE={};
-const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id));
+const BANDS={'10':['≤ 10 km',0,10],'21':['10–21',10,21],'42':['21–42',21,42],'43':['42+',42,1e9]};
+const passF=t=>(!S.dist||(t.dist/1000>BANDS[S.dist][1]&&t.dist/1000<=BANDS[S.dist][2]))&&(!S.start||t.startPoi===S.start);
+const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id))&&passF(t);
 const mobile=()=>matchMedia('(max-width:820px)').matches;
 
 /* ---------- colours from tokens ---------- */
@@ -296,6 +349,7 @@ function prep(t){
   t.pts.forEach((p,i)=>{const x=X(p[1]),y=Y(p[0]);t.mx[i]=x;t.my[i]=y;t.d[i]=p[3];t.e[i]=p[2];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
   t.box=[x0,y0,x1,y1];
   t.spark=spark(t);
+  {let bd=400*400,sp='other';for(const p of POIS){const d=(X(p.lon)-t.mx[0])**2+(Y(p.lat)-t.my[0])**2;if(d<bd){bd=d;sp=p.id}}t.startPoi=sp}
 }
 function eleAt(t,d){
   const D=t.d,E=t.e;if(d<=D[0])return E[0];const n=D.length;if(d>=D[n-1])return E[n-1];
@@ -370,7 +424,7 @@ function render(){
   }
   /* graticule */
   const stepD=niceStep([0.001,0.002,0.005,0.01,0.02,0.05,0.1],110);
-  c.lineWidth=1;c.strokeStyle=C.line;c.globalAlpha=S.base?.3:.65;c.fillStyle=C.muted;c.font='500 10.5px "IBM Plex Mono",monospace';
+  c.lineWidth=1;c.strokeStyle=C.line;c.globalAlpha=S.base?.3:.65;c.fillStyle=C.muted;c.font='500 11.5px "IBM Plex Mono",monospace';
   const lon0=LON0+wx(0)/KX,lon1=LON0+wx(W)/KX,lat1=LAT0-wy(0)/K,lat0=LAT0-wy(H)/K;
   c.beginPath();
   for(let lo=Math.ceil(lon0/stepD)*stepD;lo<lon1;lo+=stepD){const x=Math.round(sx(X(lo)))+.5;c.moveTo(x,0);c.lineTo(x,H)}
@@ -420,11 +474,12 @@ function render(){
   /* landmarks */
   if(S.poi)drawPois();
   scaleBar();
+  if(S.baseLoading&&S.base){S.baseLoading=false;ctx.font='600 12px "IBM Plex Sans",sans-serif';const t0='Loading basemap…',w0=ctx.measureText(t0).width+20;ctx.fillStyle=C.ink;ctx.beginPath();ctx.roundRect(S.w/2-w0/2,S.h-58,w0,24,12);ctx.fill();ctx.fillStyle=C.panel;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t0,S.w/2,S.h-45.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
 }
 function baseImg(z){
   const b=BASE[z];if(!b)return null;
-  if(!b.img){b.img=new Image();b.img.onload=()=>draw();b.img.src=b.file+'?v='+DATA_V}
-  if(!b.img.complete||!b.img.naturalWidth)return null;
+  if(!b.img){b.img=new Image();b.img.onload=()=>{S.baseLoading=false;draw()};b.img.src=b.file+'?v='+DATA_V}
+  if(!b.img.complete||!b.img.naturalWidth){S.baseLoading=true;return null}
   if(!C.dark)return b.img;
   if(!b.dark){
     const cv2=document.createElement('canvas');cv2.width=b.img.naturalWidth;cv2.height=b.img.naturalHeight;const x=cv2.getContext('2d');
@@ -435,18 +490,20 @@ function baseImg(z){
 }
 function drawBase(){
   const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  const muted=S.baseMode===1;if(muted)c.filter='grayscale(.8) brightness(1.05) contrast(.85)';
   const MIN={13:0,14:0.07,15:0.15,16:0.3};
   for(const z of [13,14,15,16]){
     const b=BASE[z];if(!b)continue;if(S.view.ppm<MIN[z])continue;
     const im=baseImg(z);if(!im)continue;
     const x0=sx(X(b.lon0)),x1=sx(X(b.lon1)),y0=sy(Y(b.lat1)),y1=sy(Y(b.lat0));
     if(x1<0||x0>S.w||y1<0||y0>S.h)continue;
-    c.globalAlpha=C.dark&&b.dark&&!b.darkOk?.45:1;c.drawImage(im,x0,y0,x1-x0,y1-y0);c.globalAlpha=1;
+    c.globalAlpha=(C.dark&&b.dark&&!b.darkOk?.45:1)*(muted?.6:1);c.drawImage(im,x0,y0,x1-x0,y1-y0);c.globalAlpha=1;
   }
+  c.filter='none';
 }
 function kmMarkers(t){
   const c=ctx,L=t.d[t.d.length-1],pxm=S.view.ppm*1000,step=[1,2,5,10,20].find(s=>s*pxm>=32&&L/(s*1000)<=30)||20;
-  c.font='700 10px "IBM Plex Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';
+  c.font='700 11px "IBM Plex Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';
   for(let k=step;k*1000<L-120;k+=step){
     const [x,y]=posAt(t,k*1000),px=sx(x),py=sy(y);if(px<-10||py<-10||px>S.w+10||py>S.h+10)continue;
     const on=S.kmSel!=null&&(S.kmSel===k-1||S.kmSel===k);
@@ -497,7 +554,9 @@ function drawPois(){
   c.font='600 13.5px "Barlow Semi Condensed","Arial Narrow",sans-serif';c.textBaseline='middle';
   const labels=[];
   items.sort((a,b)=>(b.p.id==='start')-(a.p.id==='start'));
+  const PRI=new Set(['start','cisadon','rawagede','pemburu','paniisan','pancar']);
   for(const it of items){
+    if(S.view.ppm<0.045&&!PRI.has(it.p.id)&&it.p.id!==S.hoverPoi&&it.p.id!==S.popup)continue;
     const w=c.measureText(it.p.name).width,hh=16;
     const cand=[[16,0],[-16-w,0],[-w/2,-21],[-w/2,21],[16,-15],[16,15],[-16-w,-15],[-16-w,15],[-w/2,-38],[-w/2,38],[22,-30],[22,30],[-22-w,-30],[-22-w,30]];
     let best=null,bs=1e9;
@@ -696,7 +755,7 @@ function drawProfile(){
   if(!t||!PW){return}
   if(!t.prof)buildProfile(t);
   const c=pctx,{P,lo,hi,x,y}=pgeom(t);c.clearRect(0,0,PW,PH);
-  const fs=PW<520?12:10.5;c.font=`500 ${fs}px "IBM Plex Mono",monospace`;c.textBaseline='middle';c.lineWidth=1;
+  const fs=PW<520?12:11.5;c.font=`500 ${fs}px "IBM Plex Mono",monospace`;c.textBaseline='middle';c.lineWidth=1;
   /* grid */
   c.strokeStyle=C.line;c.fillStyle=C.muted;c.textAlign='right';
   for(const v of niceTicks(lo,hi,PH<140?3:5)){const yy=Math.round(y(v))+.5;c.beginPath();c.moveTo(PAD.l,yy);c.lineTo(PW-PAD.r,yy);c.stroke();c.fillText(fmt(v),PAD.l-6,yy)}
@@ -716,6 +775,7 @@ function drawProfile(){
   for(let i=1;i<P.d.length;i++){
     const col=gradeColor((P.g[i]+P.g[i-1])/2);
     c.fillStyle=col;c.globalAlpha=.26;c.beginPath();c.moveTo(x(P.d[i-1]),base);c.lineTo(x(P.d[i-1]),y(P.e[i-1]));c.lineTo(x(P.d[i]),y(P.e[i]));c.lineTo(x(P.d[i]),base);c.fill();
+    if((P.g[i]+P.g[i-1])/2>=18){c.fillStyle=hatch(c);c.globalAlpha=.55;c.fill()}
     c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(x(P.d[i-1]),y(P.e[i-1]));c.lineTo(x(P.d[i]),y(P.e[i]));c.stroke();
   }
   /* landmarks along the route */
@@ -736,6 +796,8 @@ function drawProfile(){
     c.fillStyle=C.ink;c.beginPath();c.roundRect(bx,by,tw,20,5);c.fill();c.fillStyle=C.panel;c.textAlign='left';c.textBaseline='middle';c.fillText(txt,bx+7,by+10.5);
   }
 }
+let hatchP=null,hatchK='';
+function hatch(c){const k=C.ink;if(hatchP&&hatchK===k)return hatchP;const h=document.createElement('canvas');h.width=h.height=7;const x=h.getContext('2d');x.strokeStyle=C.ink;x.globalAlpha=.55;x.lineWidth=1.3;x.beginPath();x.moveTo(-1,8);x.lineTo(8,-1);x.stroke();hatchK=k;return hatchP=c.createPattern(h,'repeat')}
 function poiOnTrack(t){
   if(t._poi)return t._poi;const out=[];
   for(const p of POIS){
@@ -764,12 +826,13 @@ function renderDetail(){
   const h=$('hintbox');if(h)h.style.display='none';pc.style.display='';
   const g=GBY[t.group];
   box.innerHTML=`<div class="detail"><div class="t"><span class="badge" style="--c:${gcol(t.group)}">${g.label}</span><h2></h2></div>
-  <dl class="stats"><div><dt>Distance</dt><dd>${km(t.dist)}</dd></div><div><dt>Climb</dt><dd>+${fmt(t.gain)} m</dd></div><div><dt>Descent</dt><dd>−${fmt(t.loss)} m</dd></div><div><dt>Highest</dt><dd>${fmt(t.max)} m</dd></div><div><dt>Lowest</dt><dd>${fmt(t.min)} m</dd></div></dl>
-  <div class="acts"><button class="btn" id="bFit" type="button">Focus route</button><button class="btn primary" id="bGpx" type="button" title="Download this route as GPX (simplified, 4 to 8 m tolerance)">⬇ Download GPX</button><a class="btn" href="${t.src}" target="_blank" rel="noopener" title="Source page: ${esc(t.by)}">Source ↗</a></div>
+  <dl class="stats"><div><dt title="${t.official?'Figure from the source':'Computed from the GPX points'}">Distance${t.official?' *':''}</dt><dd>${km(t.dist)}</dd></div><div><dt>Climb</dt><dd>+${fmt(t.gain)} m</dd></div><div><dt>Descent</dt><dd>−${fmt(t.loss)} m</dd></div><div><dt>Highest</dt><dd>${fmt(t.max)} m</dd></div><div><dt>Lowest</dt><dd>${fmt(t.min)} m</dd></div></dl>
+  <div class="acts"><button class="btn" id="bFit" type="button">Focus route</button><button class="btn primary" id="bGpx" type="button" title="Download this route as GPX (simplified, 4 to 8 m tolerance)">⬇ Download GPX</button><button class="btn" id="bCopy" type="button">Copy link</button><a class="btn" href="${t.src}" target="_blank" rel="noopener" title="Source page: ${esc(t.by)}">Source ↗</a></div>
   ${splitsHtml(t)}</div>`;
   box.querySelector('h2').textContent=t.name;
   $('bFit').onclick=()=>{S.userMoved=true;fit(t.box,70)};
   $('bGpx').onclick=e=>downloadGpx(t,e.currentTarget);
+  $('bCopy').onclick=()=>copyLink(t);
   const sp=$('splits');
   sp.addEventListener('toggle',()=>{S.splitsOpen=sp.open;requestAnimationFrame(()=>{sizeProfile();drawProfile()})});
   sp.querySelectorAll('tbody tr').forEach(tr=>{
@@ -795,10 +858,18 @@ function gpxOf(t){
 </gpx>
 `;
 }
+let toastT=0;
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},4500)}
+function copyLink(t){
+  const u=location.href.split('#')[0]+'#'+t.id;
+  const done=()=>toast('Link copied');
+  try{navigator.clipboard.writeText(u).then(done,()=>toast(u))}catch(e){toast(u)}
+}
 function downloadGpx(t,btn){
   const name=t.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,60)||t.id;
   const url=URL.createObjectURL(new Blob([gpxOf(t)],{type:'application/gpx+xml'}));
-  const a=document.createElement('a');a.href=url;a.download=name+'.gpx';document.body.appendChild(a);a.click();a.remove();
+  try{const a=document.createElement('a');a.href=url;a.download=name+'.gpx';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('The download could not start. Open this page in your browser (not an in-app view) and try again.');return}
+  
   setTimeout(()=>URL.revokeObjectURL(url),4000);
   const old=btn.textContent;btn.textContent='✓ Downloaded: '+name+'.gpx';btn.disabled=true;
   setTimeout(()=>{btn.textContent=old;btn.disabled=false},2200);
@@ -827,6 +898,21 @@ function renderLegend(){
 }
 
 /* ---------- route list ---------- */
+function renderFilters(){
+  $('distSeg').innerHTML=`<button type="button" data-b="" aria-pressed="${!S.dist}">All</button>`+Object.entries(BANDS).map(([k,v])=>`<button type="button" data-b="${k}" aria-pressed="${S.dist===k}">${v[0]}</button>`).join('');
+  $('distSeg').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.dist=b.dataset.b||null;afterFilter()});
+  const cnt={};S.tracks.forEach(t=>{cnt[t.startPoi]=(cnt[t.startPoi]||0)+1});
+  const nm=id=>id==='other'?'Other':(POIS.find(p=>p.id===id)||{name:id}).name;
+  $('startSel').innerHTML='<option value="">Any start</option>'+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([id,n])=>`<option value="${id}"${S.start===id?' selected':''}>${esc(nm(id))} (${n})</option>`).join('');
+  $('startSel').onchange=e=>{S.start=e.target.value||null;afterFilter()};
+  const picks=[['abahdonny-paniisan','Short climb · 5 km'],['wl-224198017','Pancar loop · 6 km'],['tdt-265161','UI 10K · 12 km'],['gaia-25f16d9d','Cisadon → Rawa Gede · 26 km'],['spu70','Ultra · SPU70']].filter(p=>S.by[p[0]]);
+  $('picks').innerHTML='<small>Start here</small>'+picks.map(p=>`<button class="chip" type="button" data-id="${p[0]}">${esc(p[1])}</button>`).join('');
+  $('picks').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.dist=null;S.start=null;renderFilters();select(b.dataset.id,true);$('side').classList.remove('open')});
+}
+function afterFilter(){
+  const sel=S.by[S.sel];if(sel&&!isVis(sel)){S.sel=null;S.kmSel=null;renderDetail();renderLegend()}
+  renderFilters();renderList();S.userMoved=true;fit(boundsAll(),60);draw();
+}
 function renderChips(){
   $('gchips').innerHTML=GROUPS.map(g=>`<button class="chip" type="button" data-g="${g.id}" aria-pressed="${S.vis[g.id]}"><i style="background:${gcol(g.id)}"></i>${g.short}<small>${S.tracks.filter(t=>t.group===g.id).length}</small></button>`).join('');
   $('gchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.vis[g]=!S.vis[g];if(!S.vis[g]&&S.tracks.find(t=>t.id===S.sel)?.group===g)select(null);renderChips();renderList();draw()});
@@ -836,7 +922,7 @@ function rowHtml(t){
 }
 function renderList(){
   const q=S.q.trim().toLowerCase();let n=0,html='';
-  const match=t=>(!q||(t.name+' '+(t.series||'')+' '+t.by).toLowerCase().includes(q))&&(!S.viaSet||S.viaSet.has(t.id));
+  const match=t=>(!q||(t.name+' '+(t.series||'')+' '+t.by).toLowerCase().includes(q))&&passF(t)&&(!S.viaSet||S.viaSet.has(t.id));
   const sorter=a=>S.sort==='dist'?a.slice().sort((x,y)=>y.dist-x.dist):S.sort==='gain'?a.slice().sort((x,y)=>y.gain-x.gain):a;
   for(const g of GROUPS){
     if(!S.vis[g.id])continue;
@@ -852,7 +938,7 @@ function renderList(){
     }
   }
   $('list').innerHTML=html||'<div class="empty">No routes match.</div>';
-  $('count').textContent=n+' of '+S.tracks.length+' routes';
+  $('count').innerHTML=n+' of '+S.tracks.length+' routes'+((S.dist||S.start||S.viaSet)?' <button class="linkbtn" id="clearF" type="button">Clear filters</button>':'');const cf=$('clearF');if(cf)cf.onclick=()=>{S.dist=null;S.start=null;S.via=null;S.viaSet=null;renderVia();renderFilters();renderList();draw()};
   $('list').querySelectorAll('.ser').forEach(d=>d.addEventListener('toggle',()=>{const s=d.dataset.s;if(d.open)S.openSer.add(s);else S.openSer.delete(s)}));
   $('list').querySelectorAll('.row').forEach(b=>b.onclick=()=>{select(b.dataset.id,true);$('side').classList.remove('open')});
 }
@@ -877,12 +963,20 @@ function select(id,doFit){
 $('zin').onclick=()=>zoomAt(1.5,S.w/2,S.h/2);$('zout').onclick=()=>zoomAt(1/1.5,S.w/2,S.h/2);
 $('zall').onclick=()=>{S.userMoved=false;fit(boundsAll(),60)};
 function bindToggle(id,key){const b=$(id);b.onclick=()=>{S[key]=!S[key];b.setAttribute('aria-pressed',S[key]);if(key==='poi')closePop();$('attr').hidden=!S.base;renderLegend();draw()}}
-bindToggle('tBase','base');bindToggle('tPoi','poi');
+bindToggle('tPoi','poi');
+const BM=['Map','Map: muted','Map: off'];
+$('tBase').onclick=()=>{S.baseMode=(S.baseMode+1)%3;S.base=S.baseMode<2;$('tBaseT').textContent=BM[S.baseMode];$('tBase').setAttribute('aria-pressed',String(S.baseMode<2));$('attr').hidden=!S.base;draw()};
 function setSheet(s){
-  S.sheet=s;const sec=$('profsec');sec.classList.toggle('peek',s==='peek');$('grab').setAttribute('aria-expanded',String(s!=='peek'));
+  S.sheet=s;const sec=$('profsec');sec.classList.toggle('peek',s==='peek');sec.classList.toggle('full',s==='full');$('grab').setAttribute('aria-expanded',String(s!=='peek'));
   requestAnimationFrame(()=>{sizeProfile();drawProfile()});
 }
-$('grab').onclick=()=>setSheet(S.sheet==='peek'?'half':'peek');
+{
+  const g=$('grab'),order=['peek','half','full'];let y0=null,moved=false;
+  g.addEventListener('pointerdown',e=>{y0=e.clientY;moved=false;g.setPointerCapture(e.pointerId)});
+  g.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>28){moved=true;const i=order.indexOf(S.sheet);setSheet(order[Math.max(0,Math.min(2,i+(dy<0?1:-1)))]);y0=e.clientY}});
+  g.addEventListener('pointerup',()=>{y0=null});
+  g.addEventListener('click',()=>{if(moved){moved=false;return}setSheet(S.sheet==='peek'?'half':S.sheet==='half'?'full':'peek')});
+}
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
 $('openList').onclick=()=>{$('side').classList.add('open');$('closeList').focus()};
@@ -902,7 +996,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217c';
+const DATA_V='20261217g';
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
@@ -910,9 +1004,12 @@ Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.jso
   const b=boundsAll();fitBox={b,pad:50};
   resize();fit(b,50,false);
   if(S.h<560||S.w<760)$('legend').open=false;
-  renderChips();
+  renderChips();renderFilters();
   const h=location.hash.slice(1),id0=S.by[h]?h:'abahdonny-paniisan';select(id0);
   if(mobile())setSheet('peek');
+  $('fdet').open=!mobile();
+  try{if(!localStorage.getItem('gtrs-tip')){$('tip1').hidden=false;$('tip1x').onclick=()=>{$('tip1').hidden=true;try{localStorage.setItem('gtrs-tip','1')}catch(e){}}}}catch(e){}
+  if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   fitBox={b:S.by[id0].box,pad:60};S.userMoved=false;fit(fitBox.b,60,false);
   sizeProfile();drawProfile();
 }).catch(err=>{
