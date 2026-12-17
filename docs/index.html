@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217l" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217l" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217m" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217m" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -108,6 +108,7 @@ button{cursor:pointer}
 .picks small{color:var(--muted);font-size:12px;align-self:center;flex:none}
 .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;padding:6px 4px;min-height:36px;font-size:12px}
 .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;max-width:calc(100% - 32px);background:var(--ink);color:var(--panel);padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.3)}
+[hidden]{display:none!important}
 .tip1{position:absolute;left:12px;top:64px;z-index:5;width:min(300px,calc(100% - 84px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.2);display:flex;gap:10px;align-items:flex-start}
 .tip1{cursor:pointer}
 .tip1 button{flex:none;border:0;background:none;font-size:20px;line-height:1;min-width:44px;min-height:44px;margin:-8px -8px -8px 0;cursor:pointer}
@@ -242,6 +243,7 @@ button{cursor:pointer}
   .prof{padding:8px 12px 6px}
 }
 @media (max-height:560px) and (min-width:821px){#prof,.hint{height:110px}}
+@media (max-width:360px){.tog{padding:0 8px;gap:4px;font-size:12px}.ctl.tl{gap:4px;right:56px;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
@@ -337,7 +339,7 @@ const km=m=>fmt(m/1000,m<10000?2:1)+' km';
 const $=id=>document.getElementById(id);
 
 /* ---------- state ---------- */
-const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,fast:false,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
+const S={tracks:[],by:Object.create(null),sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,fast:false,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
   view:{cx:0,cy:0,ppm:0.15},w:0,h:0,dpr:1,hover:null,hoverPoi:null,cursorD:null,popup:null,q:'',sort:'def'};
 let C={},raf=0,fitBox=null;const BASE={};
 const BANDS={'10':['≤ 10 km',0,10],'21':['10–21',10,21],'42':['21–42',21,42],'43':['42+',42,1e9]};
@@ -988,7 +990,8 @@ function rowHtml(t){
 }
 function renderList(){
   const q=S.q.trim().toLowerCase();let n=0,html='';
-  const match=t=>(!q||(t.name+' '+(t.series||'')+' '+t.by).toLowerCase().includes(q))&&passF(t)&&(!S.viaSet||S.viaSet.has(t.id));
+  const hay=t=>(t.name+' '+(t.series||'')+' '+t.by).toLowerCase(),words=q.split(/\s+/).filter(w=>w&&w!=='·');
+  const match=t=>(!words.length||words.every(w=>hay(t).includes(w)))&&passF(t)&&(!S.viaSet||S.viaSet.has(t.id));
   const sorter=a=>S.sort==='dist'?a.slice().sort((x,y)=>y.dist-x.dist):S.sort==='gain'?a.slice().sort((x,y)=>y.gain-x.gain):a;
   for(const g of GROUPS){
     if(!S.vis[g.id])continue;
@@ -1063,7 +1066,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217l';
+const DATA_V='20261217m';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
