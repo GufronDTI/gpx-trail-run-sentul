@@ -6,3 +6,5 @@ These scripts built `docs/tracks.json` and the basemap images. They are kept for
 - `make_basemap_tiles.py`: downloads OpenTopoMap tiles for the bounding boxes in the script, stitches them into one image per zoom level and writes `basemap.json`. Use few tiles and a descriptive User-Agent, as the tile server's usage policy asks.
 
 Raw inputs came from the sources listed in the README (Sentul Ultra GPX pages, TraceDeTrail ITRA traces, public Gaia GPS track pages, public Drive folders). Convert the stitched JPEGs to WebP after running the tile script.
+
+- `make_gpx.py`: writes one `docs/gpx/<id>.gpx` per track from `docs/tracks.json`. Run it from the repository root after every data change.

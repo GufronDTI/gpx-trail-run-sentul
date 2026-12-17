@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Pasir Pete → Pasir Jambe</name><desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirpete-pasirjambe.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1020 m, climb 177 m. Trail conditions change, check them before you run.</desc><link href="https://www.sentulultratrailrunningacademy.com/gpx/pasirpete-pasirjambe.gpx"><text>Sentul Ultra</text></link></metadata>
+  <trk>
+    <name>Pasir Pete → Pasir Jambe</name>
+    <desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirpete-pasirjambe.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1020 m, climb 177 m. Trail conditions change, check them before you run.</desc>
+    <trkseg>
+      <trkpt lat="-6.60620" lon="106.92979"><ele>731</ele></trkpt>
+      <trkpt lat="-6.60603" lon="106.93027"><ele>723</ele></trkpt>
+      <trkpt lat="-6.60588" lon="106.93049"><ele>717</ele></trkpt>
+      <trkpt lat="-6.60571" lon="106.93056"><ele>713</ele></trkpt>
+      <trkpt lat="-6.60546" lon="106.93081"><ele>693</ele></trkpt>
+      <trkpt lat="-6.60523" lon="106.93087"><ele>663</ele></trkpt>
+      <trkpt lat="-6.60463" lon="106.93142"><ele>654</ele></trkpt>
+      <trkpt lat="-6.60465" lon="106.93158"><ele>637</ele></trkpt>
+      <trkpt lat="-6.60459" lon="106.93170"><ele>636</ele></trkpt>
+      <trkpt lat="-6.60468" lon="106.93182"><ele>636</ele></trkpt>
+      <trkpt lat="-6.60460" lon="106.93194"><ele>635</ele></trkpt>
+      <trkpt lat="-6.60453" lon="106.93191"><ele>634</ele></trkpt>
+      <trkpt lat="-6.60469" lon="106.93209"><ele>635</ele></trkpt>
+      <trkpt lat="-6.60508" lon="106.93224"><ele>636</ele></trkpt>
+      <trkpt lat="-6.60511" lon="106.93232"><ele>637</ele></trkpt>
+      <trkpt lat="-6.60500" lon="106.93237"><ele>637</ele></trkpt>
+      <trkpt lat="-6.60491" lon="106.93253"><ele>639</ele></trkpt>
+      <trkpt lat="-6.60509" lon="106.93261"><ele>648</ele></trkpt>
+      <trkpt lat="-6.60519" lon="106.93283"><ele>656</ele></trkpt>
+      <trkpt lat="-6.60514" lon="106.93297"><ele>660</ele></trkpt>
+      <trkpt lat="-6.60504" lon="106.93295"><ele>670</ele></trkpt>
+      <trkpt lat="-6.60495" lon="106.93309"><ele>682</ele></trkpt>
+      <trkpt lat="-6.60502" lon="106.93349"><ele>688</ele></trkpt>
+      <trkpt lat="-6.60510" lon="106.93364"><ele>694</ele></trkpt>
+      <trkpt lat="-6.60485" lon="106.93462"><ele>754</ele></trkpt>
+      <trkpt lat="-6.60494" lon="106.93477"><ele>761</ele></trkpt>
+      <trkpt lat="-6.60496" lon="106.93500"><ele>763</ele></trkpt>
+      <trkpt lat="-6.60491" lon="106.93516"><ele>770</ele></trkpt>
+      <trkpt lat="-6.60521" lon="106.93527"><ele>777</ele></trkpt>
+      <trkpt lat="-6.60549" lon="106.93523"><ele>793</ele></trkpt>
+      <trkpt lat="-6.60592" lon="106.93534"><ele>810</ele></trkpt>
+      <trkpt lat="-6.60607" lon="106.93530"><ele>816</ele></trkpt>
+      <trkpt lat="-6.60615" lon="106.93553"><ele>815</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

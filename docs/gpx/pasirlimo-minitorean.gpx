@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Pasir Limo → Mini Torean</name><desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirlimo_minitorean.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1934 m, climb 107 m. Trail conditions change, check them before you run.</desc><link href="https://www.sentulultratrailrunningacademy.com/gpx/pasirlimo_minitorean.gpx"><text>Sentul Ultra</text></link></metadata>
+  <trk>
+    <name>Pasir Limo → Mini Torean</name>
+    <desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirlimo_minitorean.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1934 m, climb 107 m. Trail conditions change, check them before you run.</desc>
+    <trkseg>
+      <trkpt lat="-6.61770" lon="106.93818"><ele>1056</ele></trkpt>
+      <trkpt lat="-6.61755" lon="106.93819"><ele>1056</ele></trkpt>
+      <trkpt lat="-6.61723" lon="106.93847"><ele>1044</ele></trkpt>
+      <trkpt lat="-6.61717" lon="106.93871"><ele>1028</ele></trkpt>
+      <trkpt lat="-6.61662" lon="106.93936"><ele>1000</ele></trkpt>
+      <trkpt lat="-6.61668" lon="106.93963"><ele>1001</ele></trkpt>
+      <trkpt lat="-6.61654" lon="106.93985"><ele>998</ele></trkpt>
+      <trkpt lat="-6.61658" lon="106.94015"><ele>985</ele></trkpt>
+      <trkpt lat="-6.61642" lon="106.94047"><ele>962</ele></trkpt>
+      <trkpt lat="-6.61627" lon="106.94103"><ele>941</ele></trkpt>
+      <trkpt lat="-6.61591" lon="106.94145"><ele>907</ele></trkpt>
+      <trkpt lat="-6.61583" lon="106.94178"><ele>883</ele></trkpt>
+      <trkpt lat="-6.61586" lon="106.94192"><ele>887</ele></trkpt>
+      <trkpt lat="-6.61603" lon="106.94206"><ele>890</ele></trkpt>
+      <trkpt lat="-6.61627" lon="106.94197"><ele>901</ele></trkpt>
+      <trkpt lat="-6.61641" lon="106.94204"><ele>906</ele></trkpt>
+      <trkpt lat="-6.61637" lon="106.94239"><ele>901</ele></trkpt>
+      <trkpt lat="-6.61612" lon="106.94266"><ele>886</ele></trkpt>
+      <trkpt lat="-6.61601" lon="106.94299"><ele>887</ele></trkpt>
+      <trkpt lat="-6.61542" lon="106.94335"><ele>880</ele></trkpt>
+      <trkpt lat="-6.61541" lon="106.94346"><ele>880</ele></trkpt>
+      <trkpt lat="-6.61555" lon="106.94364"><ele>883</ele></trkpt>
+      <trkpt lat="-6.61559" lon="106.94379"><ele>884</ele></trkpt>
+      <trkpt lat="-6.61543" lon="106.94384"><ele>885</ele></trkpt>
+      <trkpt lat="-6.61525" lon="106.94401"><ele>888</ele></trkpt>
+      <trkpt lat="-6.61528" lon="106.94421"><ele>892</ele></trkpt>
+      <trkpt lat="-6.61510" lon="106.94452"><ele>896</ele></trkpt>
+      <trkpt lat="-6.61516" lon="106.94507"><ele>900</ele></trkpt>
+      <trkpt lat="-6.61530" lon="106.94521"><ele>903</ele></trkpt>
+      <trkpt lat="-6.61524" lon="106.94530"><ele>908</ele></trkpt>
+      <trkpt lat="-6.61541" lon="106.94541"><ele>909</ele></trkpt>
+      <trkpt lat="-6.61561" lon="106.94565"><ele>908</ele></trkpt>
+      <trkpt lat="-6.61553" lon="106.94569"><ele>902</ele></trkpt>
+      <trkpt lat="-6.61556" lon="106.94577"><ele>895</ele></trkpt>
+      <trkpt lat="-6.61546" lon="106.94588"><ele>890</ele></trkpt>
+      <trkpt lat="-6.61525" lon="106.94599"><ele>878</ele></trkpt>
+      <trkpt lat="-6.61510" lon="106.94636"><ele>860</ele></trkpt>
+      <trkpt lat="-6.61493" lon="106.94659"><ele>852</ele></trkpt>
+      <trkpt lat="-6.61499" lon="106.94665"><ele>852</ele></trkpt>
+      <trkpt lat="-6.61515" lon="106.94660"><ele>852</ele></trkpt>
+      <trkpt lat="-6.61520" lon="106.94675"><ele>853</ele></trkpt>
+      <trkpt lat="-6.61536" lon="106.94681"><ele>854</ele></trkpt>
+      <trkpt lat="-6.61544" lon="106.94714"><ele>855</ele></trkpt>
+      <trkpt lat="-6.61534" lon="106.94712"><ele>855</ele></trkpt>
+      <trkpt lat="-6.61529" lon="106.94718"><ele>855</ele></trkpt>
+      <trkpt lat="-6.61543" lon="106.94726"><ele>856</ele></trkpt>
+      <trkpt lat="-6.61542" lon="106.94732"><ele>856</ele></trkpt>
+      <trkpt lat="-6.61570" lon="106.94739"><ele>866</ele></trkpt>
+      <trkpt lat="-6.61594" lon="106.94761"><ele>873</ele></trkpt>
+      <trkpt lat="-6.61593" lon="106.94771"><ele>879</ele></trkpt>
+      <trkpt lat="-6.61584" lon="106.94768"><ele>883</ele></trkpt>
+      <trkpt lat="-6.61586" lon="106.94785"><ele>885</ele></trkpt>
+      <trkpt lat="-6.61573" lon="106.94795"><ele>890</ele></trkpt>
+      <trkpt lat="-6.61557" lon="106.94832"><ele>890</ele></trkpt>
+      <trkpt lat="-6.61553" lon="106.94847"><ele>890</ele></trkpt>
+      <trkpt lat="-6.61559" lon="106.94856"><ele>891</ele></trkpt>
+      <trkpt lat="-6.61514" lon="106.94852"><ele>903</ele></trkpt>
+      <trkpt lat="-6.61499" lon="106.94860"><ele>903</ele></trkpt>
+      <trkpt lat="-6.61491" lon="106.94841"><ele>901</ele></trkpt>
+      <trkpt lat="-6.61478" lon="106.94829"><ele>900</ele></trkpt>
+      <trkpt lat="-6.61481" lon="106.94821"><ele>901</ele></trkpt>
+      <trkpt lat="-6.61475" lon="106.94814"><ele>900</ele></trkpt>
+      <trkpt lat="-6.61444" lon="106.94818"><ele>886</ele></trkpt>
+      <trkpt lat="-6.61420" lon="106.94793"><ele>871</ele></trkpt>
+      <trkpt lat="-6.61361" lon="106.94760"><ele>870</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

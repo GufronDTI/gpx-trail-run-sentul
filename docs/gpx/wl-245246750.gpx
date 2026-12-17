@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Gunung Pancar via Tanjakan Abah Doni</name><desc>Source: Wikiloc (https://www.wikiloc.com/trail-running-trails/gunung-pancar-via-tanjakan-abah-doni-245246750). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 6318 m, climb 494 m. Trail conditions change, check them before you run.</desc><link href="https://www.wikiloc.com/trail-running-trails/gunung-pancar-via-tanjakan-abah-doni-245246750"><text>Wikiloc</text></link></metadata>
+  <trk>
+    <name>Gunung Pancar via Tanjakan Abah Doni</name>
+    <desc>Source: Wikiloc (https://www.wikiloc.com/trail-running-trails/gunung-pancar-via-tanjakan-abah-doni-245246750). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 6318 m, climb 494 m. Trail conditions change, check them before you run.</desc>
+    <trkseg>
+      <trkpt lat="-6.58931" lon="106.90079"><ele>366</ele></trkpt>
+      <trkpt lat="-6.58925" lon="106.90091"><ele>371</ele></trkpt>
+      <trkpt lat="-6.58936" lon="106.90091"><ele>371</ele></trkpt>
+      <trkpt lat="-6.58972" lon="106.90131"><ele>373</ele></trkpt>
+      <trkpt lat="-6.59015" lon="106.90231"><ele>379</ele></trkpt>
+      <trkpt lat="-6.59022" lon="106.90300"><ele>380</ele></trkpt>
+      <trkpt lat="-6.59040" lon="106.90344"><ele>389</ele></trkpt>
+      <trkpt lat="-6.59022" lon="106.90375"><ele>391</ele></trkpt>
+      <trkpt lat="-6.59085" lon="106.90412"><ele>404</ele></trkpt>
+      <trkpt lat="-6.59063" lon="106.90459"><ele>424</ele></trkpt>
+      <trkpt lat="-6.59082" lon="106.90520"><ele>449</ele></trkpt>
+      <trkpt lat="-6.59029" lon="106.90616"><ele>500</ele></trkpt>
+      <trkpt lat="-6.59052" lon="106.90675"><ele>519</ele></trkpt>
+      <trkpt lat="-6.59034" lon="106.90718"><ele>538</ele></trkpt>
+      <trkpt lat="-6.59042" lon="106.90722"><ele>541</ele></trkpt>
+      <trkpt lat="-6.59032" lon="106.90718"><ele>541</ele></trkpt>
+      <trkpt lat="-6.59033" lon="106.90726"><ele>563</ele></trkpt>
+      <trkpt lat="-6.59072" lon="106.90754"><ele>595</ele></trkpt>
+      <trkpt lat="-6.59063" lon="106.90773"><ele>595</ele></trkpt>
+      <trkpt lat="-6.59071" lon="106.90808"><ele>598</ele></trkpt>
+      <trkpt lat="-6.59097" lon="106.90843"><ele>625</ele></trkpt>
+      <trkpt lat="-6.59126" lon="106.90873"><ele>633</ele></trkpt>
+      <trkpt lat="-6.59158" lon="106.90875"><ele>640</ele></trkpt>
+      <trkpt lat="-6.59188" lon="106.90957"><ele>680</ele></trkpt>
+      <trkpt lat="-6.59181" lon="106.90998"><ele>697</ele></trkpt>
+      <trkpt lat="-6.59100" lon="106.90974"><ele>694</ele></trkpt>
+      <trkpt lat="-6.59076" lon="106.91052"><ele>726</ele></trkpt>
+      <trkpt lat="-6.59051" lon="106.91067"><ele>731</ele></trkpt>
+      <trkpt lat="-6.59047" lon="106.91087"><ele>736</ele></trkpt>
+      <trkpt lat="-6.59031" lon="106.91099"><ele>739</ele></trkpt>
+      <trkpt lat="-6.59032" lon="106.91121"><ele>748</ele></trkpt>
+      <trkpt lat="-6.59022" lon="106.91125"><ele>761</ele></trkpt>
+      <trkpt lat="-6.59034" lon="106.91134"><ele>766</ele></trkpt>
+      <trkpt lat="-6.59029" lon="106.91154"><ele>778</ele></trkpt>
+      <trkpt lat="-6.59064" lon="106.91164"><ele>784</ele></trkpt>
+      <trkpt lat="-6.59111" lon="106.91158"><ele>794</ele></trkpt>
+      <trkpt lat="-6.59158" lon="106.91193"><ele>817</ele></trkpt>
+      <trkpt lat="-6.59216" lon="106.91204"><ele>793</ele></trkpt>
+      <trkpt lat="-6.59246" lon="106.91225"><ele>781</ele></trkpt>
+      <trkpt lat="-6.59247" lon="106.91262"><ele>777</ele></trkpt>
+      <trkpt lat="-6.59306" lon="106.91293"><ele>755</ele></trkpt>
+      <trkpt lat="-6.59313" lon="106.91307"><ele>747</ele></trkpt>
+      <trkpt lat="-6.59304" lon="106.91320"><ele>737</ele></trkpt>
+      <trkpt lat="-6.59334" lon="106.91320"><ele>726</ele></trkpt>
+      <trkpt lat="-6.59359" lon="106.91365"><ele>696</ele></trkpt>
+      <trkpt lat="-6.59389" lon="106.91364"><ele>687</ele></trkpt>
+      <trkpt lat="-6.59336" lon="106.91452"><ele>654</ele></trkpt>
+      <trkpt lat="-6.59343" lon="106.91467"><ele>644</ele></trkpt>
+      <trkpt lat="-6.59296" lon="106.91475"><ele>621</ele></trkpt>
+      <trkpt lat="-6.59290" lon="106.91492"><ele>621</ele></trkpt>
+      <trkpt lat="-6.59314" lon="106.91559"><ele>582</ele></trkpt>
+      <trkpt lat="-6.59284" lon="106.91592"><ele>587</ele></trkpt>
+      <trkpt lat="-6.59271" lon="106.91637"><ele>587</ele></trkpt>
+      <trkpt lat="-6.59319" lon="106.91642"><ele>587</ele></trkpt>
+      <trkpt lat="-6.59368" lon="106.91579"><ele>588</ele></trkpt>
+      <trkpt lat="-6.59410" lon="106.91578"><ele>591</ele></trkpt>
+      <trkpt lat="-6.59508" lon="106.91531"><ele>585</ele></trkpt>
+      <trkpt lat="-6.59511" lon="106.91484"><ele>575</ele></trkpt>
+      <trkpt lat="-6.59529" lon="106.91462"><ele>573</ele></trkpt>
+      <trkpt lat="-6.59582" lon="106.91453"><ele>561</ele></trkpt>
+      <trkpt lat="-6.59622" lon="106.91419"><ele>550</ele></trkpt>
+      <trkpt lat="-6.59645" lon="106.91432"><ele>542</ele></trkpt>
+      <trkpt lat="-6.59680" lon="106.91424"><ele>529</ele></trkpt>
+      <trkpt lat="-6.59684" lon="106.91397"><ele>523</ele></trkpt>
+      <trkpt lat="-6.59721" lon="106.91367"><ele>518</ele></trkpt>
+      <trkpt lat="-6.59756" lon="106.91358"><ele>516</ele></trkpt>
+      <trkpt lat="-6.59794" lon="106.91314"><ele>506</ele></trkpt>
+      <trkpt lat="-6.59835" lon="106.91307"><ele>494</ele></trkpt>
+      <trkpt lat="-6.59935" lon="106.91226"><ele>465</ele></trkpt>
+      <trkpt lat="-6.59942" lon="106.91196"><ele>458</ele></trkpt>
+      <trkpt lat="-6.59928" lon="106.91161"><ele>453</ele></trkpt>
+      <trkpt lat="-6.59995" lon="106.91052"><ele>439</ele></trkpt>
+      <trkpt lat="-6.60054" lon="106.90995"><ele>423</ele></trkpt>
+      <trkpt lat="-6.60055" lon="106.91006"><ele>424</ele></trkpt>
+      <trkpt lat="-6.60038" lon="106.90929"><ele>421</ele></trkpt>
+      <trkpt lat="-6.60111" lon="106.90824"><ele>400</ele></trkpt>
+      <trkpt lat="-6.60113" lon="106.90772"><ele>398</ele></trkpt>
+      <trkpt lat="-6.60095" lon="106.90737"><ele>398</ele></trkpt>
+      <trkpt lat="-6.60096" lon="106.90667"><ele>397</ele></trkpt>
+      <trkpt lat="-6.60057" lon="106.90630"><ele>395</ele></trkpt>
+      <trkpt lat="-6.60084" lon="106.90568"><ele>386</ele></trkpt>
+      <trkpt lat="-6.60061" lon="106.90546"><ele>383</ele></trkpt>
+      <trkpt lat="-6.60006" lon="106.90550"><ele>385</ele></trkpt>
+      <trkpt lat="-6.59925" lon="106.90509"><ele>379</ele></trkpt>
+      <trkpt lat="-6.59801" lon="106.90409"><ele>371</ele></trkpt>
+      <trkpt lat="-6.59628" lon="106.90370"><ele>375</ele></trkpt>
+      <trkpt lat="-6.59532" lon="106.90274"><ele>383</ele></trkpt>
+      <trkpt lat="-6.59486" lon="106.90257"><ele>376</ele></trkpt>
+      <trkpt lat="-6.59461" lon="106.90207"><ele>365</ele></trkpt>
+      <trkpt lat="-6.59393" lon="106.90175"><ele>358</ele></trkpt>
+      <trkpt lat="-6.59204" lon="106.90038"><ele>355</ele></trkpt>
+      <trkpt lat="-6.59169" lon="106.90064"><ele>355</ele></trkpt>
+      <trkpt lat="-6.59137" lon="106.90059"><ele>356</ele></trkpt>
+      <trkpt lat="-6.59076" lon="106.90093"><ele>358</ele></trkpt>
+      <trkpt lat="-6.59046" lon="106.90059"><ele>359</ele></trkpt>
+      <trkpt lat="-6.59015" lon="106.90054"><ele>359</ele></trkpt>
+      <trkpt lat="-6.59001" lon="106.90062"><ele>359</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

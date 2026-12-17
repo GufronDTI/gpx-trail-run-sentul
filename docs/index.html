@@ -10,9 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="tracks.json?v=20261217i" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217i" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: route list on the left, topographic map in the middle, elevation profile under the map. On phones the list becomes a drawer and the detail panel a bottom sheet. */
 :root{
@@ -85,6 +87,13 @@ button{cursor:pointer}
 .fdet[open]>summary::after{content:"\2212"}
 .fdet .picks{margin-bottom:8px}
 .about .ab{max-height:34vh;overflow:auto}
+.dlhelp{flex-basis:100%;font-size:12px;color:var(--muted)}
+.dlhelp>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;list-style:none}
+.dlhelp>summary::-webkit-details-marker{display:none}
+.dlhelp>summary::after{content:"+";margin-left:8px}
+.dlhelp[open]>summary::after{content:"\2212"}
+.dlhelp .dh p{margin:0 0 6px;line-height:1.5}
+.dlhelp a{color:inherit}
 .seg{display:flex;gap:4px;flex-wrap:wrap}
 .seg button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);font-size:13px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
@@ -200,9 +209,9 @@ button{cursor:pointer}
   .ctl.tl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .ctl.tl::-webkit-scrollbar{display:none}
   .tog{flex:none}
-  .grab{display:flex;justify-content:center;align-items:center;width:100%;height:28px;margin:-8px 0 2px;background:none;border:0;padding:0}
+  .grab{display:flex;justify-content:center;align-items:center;width:100%;height:28px;margin:-8px 0 2px;background:none;border:0;padding:0;touch-action:none;cursor:grab}
   .grab span{width:44px;height:5px;border-radius:3px;background:var(--line)}
-  .prof.peek #prof,.prof.peek .splits,.prof.peek #hintbox{display:none}
+  .prof.peek #prof,.prof.peek .splits,.prof.peek #hintbox,.prof.peek .dlhelp:not([open]){display:none}
   .prof.peek .acts #bFit{display:none}
   .tw{max-height:150px}
   .tw th,.tw td{padding:9px 12px;font-size:13px}
@@ -321,13 +330,15 @@ const km=m=>fmt(m/1000,m<10000?2:1)+' km';
 const $=id=>document.getElementById(id);
 
 /* ---------- state ---------- */
-const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
+const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,fast:false,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
   view:{cx:0,cy:0,ppm:0.15},w:0,h:0,dpr:1,hover:null,hoverPoi:null,cursorD:null,popup:null,q:'',sort:'def'};
 let C={},reliefCv=null,reliefData=null,raf=0,fitBox=null;const BASE={};
 const BANDS={'10':['≤ 10 km',0,10],'21':['10–21',10,21],'42':['21–42',21,42],'43':['42+',42,1e9]};
 const passF=t=>(!S.dist||(t.dist/1000>BANDS[S.dist][1]&&t.dist/1000<=BANDS[S.dist][2]))&&(!S.start||t.startPoi===S.start);
 const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id))&&passF(t);
 const mobile=()=>matchMedia('(max-width:820px)').matches;
+let fastT=0,snap=null,snapView=null,panT=0,panRaf=0,hoverRaf=0,hoverXY=null;
+function markFast(){S.fast=true;clearTimeout(fastT);fastT=setTimeout(()=>{S.fast=false;draw()},180)}
 
 /* ---------- colours from tokens ---------- */
 function readColors(){
@@ -404,7 +415,7 @@ const cv=$('map'),ctx=cv.getContext('2d'),wrap=$('mapwrap');
 const sx=x=>(x-S.view.cx)*S.view.ppm+S.w/2, sy=y=>(y-S.view.cy)*S.view.ppm+S.h/2;
 const wx=px=>(px-S.w/2)/S.view.ppm+S.view.cx, wy=py=>(py-S.h/2)/S.view.ppm+S.view.cy;
 function resize(){
-  const r=wrap.getBoundingClientRect();S.dpr=Math.min(2.5,window.devicePixelRatio||1);
+  const r=wrap.getBoundingClientRect();S.dpr=Math.min(2,window.devicePixelRatio||1);
   S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);cv.width=Math.round(S.w*S.dpr);cv.height=Math.round(S.h*S.dpr);
   if(fitBox&&!S.userMoved)fit(fitBox.b,fitBox.pad,false);
   draw();
@@ -431,8 +442,8 @@ function render(){
   for(let la=Math.ceil(lat0/stepD)*stepD;la<lat1;la+=stepD){const y=Math.round(sy(Y(la)))+.5;c.moveTo(0,y);c.lineTo(W,y)}
   c.stroke();c.globalAlpha=1;
   const dec=stepD<0.002?3:stepD<0.02?2:1;
-  for(let lo=Math.ceil(lon0/stepD)*stepD;lo<lon1;lo+=stepD){const x=sx(X(lo));if(x>40&&x<W-40)c.fillText(fmt(lo,dec)+'°E',x+3,H-4)}
-  for(let la=Math.ceil(lat0/stepD)*stepD;la<lat1;la+=stepD){const y=sy(Y(la));if(y>20&&y<H-20)c.fillText(fmt(-la,dec)+'°S',4,y-3)}
+  if(!S.fast)for(let lo=Math.ceil(lon0/stepD)*stepD;lo<lon1;lo+=stepD){const x=sx(X(lo));if(x>40&&x<W-40)c.fillText(fmt(lo,dec)+'°E',x+3,H-4)}
+  if(!S.fast)for(let la=Math.ceil(lat0/stepD)*stepD;la<lat1;la+=stepD){const y=sy(Y(la));if(y>20&&y<H-20)c.fillText(fmt(-la,dec)+'°S',4,y-3)}
   c.lineJoin='round';c.lineCap='round';
   const sel=S.tracks.find(t=>t.id===S.sel);
   const vis=S.tracks.filter(t=>isVis(t)&&inView(t));
@@ -454,10 +465,14 @@ function render(){
       p0=posAt(sel,d1);c.lineTo(sx(p0[0]),sy(p0[1]));c.stroke();c.globalAlpha=1;
     }
     c.lineWidth=6;
+    {let cur=null;
     for(let i=1;i<sel.pts.length;i++){
-      const dm=(sel.d[i]+sel.d[i-1])/2,k=Math.min(P.g.length-1,Math.round(dm/P.L*(P.g.length-1)));
-      c.strokeStyle=gradeColor(P.g[k]);c.beginPath();c.moveTo(sx(sel.mx[i-1]),sy(sel.my[i-1]));c.lineTo(sx(sel.mx[i]),sy(sel.my[i]));c.stroke();
+      const dm=(sel.d[i]+sel.d[i-1])/2,k=Math.min(P.g.length-1,Math.round(dm/P.L*(P.g.length-1))),col=gradeColor(P.g[k]);
+      const x0=sx(sel.mx[i-1]),y0=sy(sel.my[i-1]);
+      if(col!==cur){if(cur)c.stroke();c.strokeStyle=col;c.beginPath();c.moveTo(x0,y0);cur=col}
+      c.lineTo(sx(sel.mx[i]),sy(sel.my[i]));
     }
+    if(cur)c.stroke()}
     arrows(sel);
     kmMarkers(sel);
     const n=sel.pts.length-1;
@@ -478,7 +493,7 @@ function render(){
 }
 function baseImg(z){
   const b=BASE[z];if(!b)return null;
-  if(!b.img){b.img=new Image();b.img.onload=()=>{S.baseLoading=false;draw()};b.img.src=b.file+'?v='+DATA_V}
+  if(!b.img){b.img=new Image();b.img.decoding='async';b.img.onload=()=>{S.baseLoading=false;draw()};b.img.src=b.file+'?v='+DATA_V}
   if(!b.img.complete||!b.img.naturalWidth){S.baseLoading=true;return null}
   if(!C.dark)return b.img;
   if(!b.dark){
@@ -489,17 +504,24 @@ function baseImg(z){
   return b.dark;
 }
 function drawBase(){
-  const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  const muted=S.baseMode===1;if(muted)c.filter='grayscale(.8) brightness(1.05) contrast(.85)';
-  const MIN={13:0,14:0.07,15:0.15,16:0.3};
-  for(const z of [13,14,15,16]){
-    const b=BASE[z];if(!b)continue;if(S.view.ppm<MIN[z])continue;
-    const im=baseImg(z);if(!im)continue;
+  const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=S.fast?'low':'medium';
+  const muted=S.baseMode===1;if(muted&&!S.fast)c.filter='grayscale(.8) brightness(1.05) contrast(.85)';
+  const MIN={13:0,14:0.07,15:0.15,16:0.3},list=[];
+  for(const z of [16,15,14,13]){
+    const b=BASE[z];if(!b||S.view.ppm<MIN[z])continue;
     const x0=sx(X(b.lon0)),x1=sx(X(b.lon1)),y0=sy(Y(b.lat1)),y1=sy(Y(b.lat0));
     if(x1<0||x0>S.w||y1<0||y0>S.h)continue;
-    c.globalAlpha=(C.dark&&b.dark&&!b.darkOk?.45:1)*(muted?.6:1);c.drawImage(im,x0,y0,x1-x0,y1-y0);c.globalAlpha=1;
+    const im=baseImg(z);if(!im)continue;
+    list.push([b,im,x0,y0,x1,y1]);
+    if(x0<=0&&y0<=0&&x1>=S.w&&y1>=S.h)break;   /* this layer covers the screen: lower layers are not needed */
   }
-  c.filter='none';
+  for(let i=list.length-1;i>=0;i--){
+    const [b,im,x0,y0,x1,y1]=list[i],iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,kx=iw/(x1-x0),ky=ih/(y1-y0);
+    const vx0=Math.max(0,x0),vy0=Math.max(0,y0),vx1=Math.min(S.w,x1),vy1=Math.min(S.h,y1);
+    c.globalAlpha=(C.dark&&b.dark&&!b.darkOk?.45:1)*(muted?.6:1);
+    c.drawImage(im,(vx0-x0)*kx,(vy0-y0)*ky,(vx1-vx0)*kx,(vy1-vy0)*ky,vx0,vy0,vx1-vx0,vy1-vy0);
+  }
+  c.globalAlpha=1;c.filter='none';
 }
 function kmMarkers(t){
   const c=ctx,L=t.d[t.d.length-1],pxm=S.view.ppm*1000,step=[1,2,5,10,20].find(s=>s*pxm>=32&&L/(s*1000)<=30)||20;
@@ -515,8 +537,8 @@ function kmMarkers(t){
 function inView(t){const b=t.box,x0=sx(b[0]),x1=sx(b[2]),y0=sy(b[1]),y1=sy(b[3]);return x1>-20&&x0<S.w+20&&y1>-20&&y0<S.h+20}
 function stroke(t,w,col,alpha,halo){
   const c=ctx;c.globalAlpha=alpha;
-  const path=()=>{c.beginPath();for(let i=0;i<t.mx.length;i++){const x=sx(t.mx[i]),y=sy(t.my[i]);i?c.lineTo(x,y):c.moveTo(x,y)}};
-  if(halo){c.strokeStyle=halo;c.lineWidth=w+3;path();c.stroke()}
+  const path=()=>{c.beginPath();const n=t.mx.length;let px=0,py=0;for(let i=0;i<n;i++){const x=sx(t.mx[i]),y=sy(t.my[i]);if(i===0){c.moveTo(x,y);px=x;py=y;continue}const dx=x-px,dy=y-py;if(i<n-1&&dx*dx+dy*dy<2.25)continue;c.lineTo(x,y);px=x;py=y}};
+  if(halo&&!S.fast){c.strokeStyle=halo;c.lineWidth=w+3;path();c.stroke()}
   c.strokeStyle=col;c.lineWidth=w;path();c.stroke();c.globalAlpha=1;
 }
 function arrows(t){
@@ -556,6 +578,7 @@ function drawPois(){
   items.sort((a,b)=>(b.p.id==='start')-(a.p.id==='start'));
   const PRI=new Set(['start','cisadon','rawagede','pemburu','paniisan','pancar']);
   for(const it of items){
+    if(S.fast)break;
     if(S.view.ppm<0.045&&!PRI.has(it.p.id)&&it.p.id!==S.hoverPoi&&it.p.id!==S.popup)continue;
     const w=c.measureText(it.p.name).width,hh=16;
     const cand=[[16,0],[-16-w,0],[-w/2,-21],[-w/2,21],[16,-15],[16,15],[-16-w,-15],[-16-w,15],[-w/2,-38],[-w/2,38],[22,-30],[22,30],[-22-w,-30],[-22-w,30]];
@@ -614,7 +637,7 @@ function fit(b,pad=60,animate=true){
 function zoomAt(f,px,py){
   const v=S.view,np=Math.max(0.012,Math.min(1.8,v.ppm*f));if(np===v.ppm)return;
   const mx=wx(px),my=wy(py);S.userMoved=true;
-  setView({ppm:np,cx:mx-(px-S.w/2)/np,cy:my-(py-S.h/2)/np},false);
+  snapBegin();cancelAnimationFrame(anim);S.view.ppm=np;S.view.cx=mx-(px-S.w/2)/np;S.view.cy=my-(py-S.h/2)/np;panFrame();snapSchedule();
 }
 
 /* ---------- hit test ---------- */
@@ -652,14 +675,31 @@ cv.addEventListener('pointermove',e=>{
   }
   if(drag&&ptrs.size===1){
     const dx=x-drag.x,dy=y-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;
-    if(drag.moved){S.userMoved=true;S.view.cx=drag.cx-dx/S.view.ppm;S.view.cy=drag.cy-dy/S.view.ppm;hideTip();draw();return}
+    if(drag.moved){
+      snapBegin();S.userMoved=true;S.view.cx=drag.cx-dx/S.view.ppm;S.view.cy=drag.cy-dy/S.view.ppm;hideTip();panFrame();snapSchedule();return}
   }
   if(e.pointerType==='touch')return;
   hover(x,y);
 });
+/* Pan and zoom reuse a bitmap of the last full render (moved and scaled) and re-render crisply when input pauses. */
+function snapBegin(){
+  if(snapView)return;
+  snap=snap||document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0);
+  snapView={cx:S.view.cx,cy:S.view.cy,ppm:S.view.ppm};
+}
+function snapSchedule(){clearTimeout(panT);panT=setTimeout(()=>{snapView=null;draw()},140)}
+function panFrame(){
+  if(panRaf)return;
+  panRaf=requestAnimationFrame(()=>{panRaf=0;if(!snapView)return;
+    const c=ctx,k=S.view.ppm/snapView.ppm,d=S.dpr;
+    c.setTransform(1,0,0,1,0,0);c.fillStyle=C.bg;c.fillRect(0,0,cv.width,cv.height);
+    c.drawImage(snap,(S.w/2*(1-k)+(snapView.cx-S.view.cx)*S.view.ppm)*d,(S.h/2*(1-k)+(snapView.cy-S.view.cy)*S.view.ppm)*d,cv.width*k,cv.height*k);
+    c.setTransform(d,0,0,d,0,0)});
+}
 function endPtr(e){
   const was=drag;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
   if(was&&!was.moved&&ptrs.size===0&&e.type==='pointerup')click(e.offsetX,e.offsetY);
+  if(was&&was.moved&&snapView){snapView=null;clearTimeout(panT);draw()}
   if(ptrs.size===0)drag=null;
 }
 cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',endPtr);
@@ -671,16 +711,20 @@ cv.addEventListener('keydown',e=>{
   if(k==='ArrowLeft')S.view.cx-=s;else if(k==='ArrowRight')S.view.cx+=s;else if(k==='ArrowUp')S.view.cy-=s;else if(k==='ArrowDown')S.view.cy+=s;
   else if(k==='+'||k==='=')zoomAt(1.4,S.w/2,S.h/2);else if(k==='-')zoomAt(1/1.4,S.w/2,S.h/2);else if(k==='0')fit(boundsAll());
   else h=false;
-  if(h){e.preventDefault();S.userMoved=true;draw()}
+  if(h){e.preventDefault();S.userMoved=true;markFast();draw()}
 });
 function hover(x,y){
-  const p=hitPoi(x,y);S.hoverPoi=p?p.id:null;
-  const h=p?null:hitTrack(x,y);S.hover=h?h.t:null;
-  const prev=S.cursorD;S.cursorD=(h&&h.t.id===S.sel)?h.d:null;
-  cv.style.cursor=(p||h)?'pointer':'';
-  if(p)showTip(p.name+' · '+p.kind,x,y);else if(h)showTip(h.t.name+' · '+km(h.t.dist),x,y);else hideTip();
-  if(prev!==S.cursorD)drawProfile();
-  draw();
+  hoverXY=[x,y];if(hoverRaf)return;
+  hoverRaf=requestAnimationFrame(()=>{hoverRaf=0;const [x,y]=hoverXY;
+    const ph=S.hover,pp=S.hoverPoi,prev=S.cursorD;
+    const p=hitPoi(x,y);S.hoverPoi=p?p.id:null;
+    const h=p?null:hitTrack(x,y);S.hover=h?h.t:null;
+    S.cursorD=(h&&h.t.id===S.sel)?h.d:null;
+    cv.style.cursor=(p||h)?'pointer':'';
+    if(p)showTip(p.name+' · '+p.kind,x,y);else if(h)showTip(h.t.name+' · '+km(h.t.dist),x,y);else hideTip();
+    if(prev!==S.cursorD)drawProfile();
+    if(ph!==S.hover||pp!==S.hoverPoi||prev!==S.cursorD)draw();
+  });
 }
 function click(x,y){
   const p=hitPoi(x,y);if(p){openPop(p);return}
@@ -827,12 +871,16 @@ function renderDetail(){
   const g=GBY[t.group];
   box.innerHTML=`<div class="detail"><div class="t"><span class="badge" style="--c:${gcol(t.group)}">${g.label}</span><h2></h2></div>
   <dl class="stats"><div><dt title="${t.official?'Figure from the source':'Computed from the GPX points'}">Distance${t.official?' *':''}</dt><dd>${km(t.dist)}</dd></div><div><dt>Climb</dt><dd>+${fmt(t.gain)} m</dd></div><div><dt>Descent</dt><dd>−${fmt(t.loss)} m</dd></div><div><dt>Highest</dt><dd>${fmt(t.max)} m</dd></div><div><dt>Lowest</dt><dd>${fmt(t.min)} m</dd></div></dl>
-  <div class="acts"><button class="btn" id="bFit" type="button">Focus route</button><button class="btn primary" id="bGpx" type="button" title="Download this route as GPX (simplified, 4 to 8 m tolerance)">⬇ Download GPX</button><button class="btn" id="bCopy" type="button">Copy link</button><a class="btn" href="${t.src}" target="_blank" rel="noopener" title="Source page: ${esc(t.by)}">Source ↗</a></div>
+  <div class="acts"><button class="btn" id="bFit" type="button">Focus route</button><a class="btn primary" id="bGpx" href="gpx/${esc(t.id)}.gpx" download="${fileSlug(t.name)}.gpx" title="Download this route as GPX (simplified, 4 to 8 m tolerance)">⬇ Download GPX</a>${canShareFiles()?'<button class="btn" id="bShare" type="button">Open in app</button>':''}<button class="btn" id="bCopy" type="button">Copy link</button><a class="btn" href="${t.src}" target="_blank" rel="noopener" title="Source page: ${esc(t.by)}">Source ↗</a></div>
+  ${dlHelp(t)}
   ${splitsHtml(t)}</div>`;
   box.querySelector('h2').textContent=t.name;
   $('bFit').onclick=()=>{S.userMoved=true;fit(t.box,70)};
-  $('bGpx').onclick=e=>downloadGpx(t,e.currentTarget);
+  $('bGpx').onclick=()=>{toast('Downloading '+fileSlug(t.name)+'.gpx …');if(IN_APP)$('dlhelp').open=true};
   $('bCopy').onclick=()=>copyLink(t);
+  const bs=$('bShare');if(bs)bs.onclick=()=>shareGpx(t);
+  const hc=$('hCopyText');if(hc)hc.onclick=()=>copyGpxText(t);
+  const hl=$('hCopyLink');if(hl)hl.onclick=()=>copyLink(t);
   const sp=$('splits');
   sp.addEventListener('toggle',()=>{S.splitsOpen=sp.open;requestAnimationFrame(()=>{sizeProfile();drawProfile()})});
   sp.querySelectorAll('tbody tr').forEach(tr=>{
@@ -865,14 +913,27 @@ function copyLink(t){
   const done=()=>toast('Link copied');
   try{navigator.clipboard.writeText(u).then(done,()=>toast(u))}catch(e){toast(u)}
 }
-function downloadGpx(t,btn){
-  const name=t.name.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,60)||t.id;
-  const url=URL.createObjectURL(new Blob([gpxOf(t)],{type:'application/gpx+xml'}));
-  try{const a=document.createElement('a');a.href=url;a.download=name+'.gpx';document.body.appendChild(a);a.click();a.remove()}catch(e){toast('The download could not start. Open this page in your browser (not an in-app view) and try again.');return}
-  
-  setTimeout(()=>URL.revokeObjectURL(url),4000);
-  const old=btn.textContent;btn.textContent='✓ Downloaded: '+name+'.gpx';btn.disabled=true;
-  setTimeout(()=>{btn.textContent=old;btn.disabled=false},2200);
+const IN_APP=/FBAN|FBAV|FB_IAB|Instagram|Line\/|WhatsApp|Threads|Snapchat|MicroMessenger|TikTok|Twitter|; wv\)/i.test(navigator.userAgent);
+function fileSlug(name){return name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,60)||'route'}
+function canShareFiles(){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:[new File(['x'],'a.gpx',{type:'application/gpx+xml'})]}))}catch(e){return false}}
+async function shareGpx(t){
+  try{
+    const r=await fetch('gpx/'+t.id+'.gpx'),txt=await r.text();
+    const f=new File([txt],fileSlug(t.name)+'.gpx',{type:'application/gpx+xml'});
+    await navigator.share({files:[f],title:t.name});
+  }catch(e){if(e&&e.name==='AbortError')return;toast('Sharing is not available here. Use Download GPX, or open "Download not working?"')}
+}
+function copyGpxText(t){
+  const txt=gpxOf(t);
+  const ok=()=>toast('GPX text copied. Paste it into a file named '+fileSlug(t.name)+'.gpx');
+  try{navigator.clipboard.writeText(txt).then(ok,()=>toast('Copy was blocked. Use "Open the file" instead.'))}catch(e){toast('Copy was blocked. Use "Open the file" instead.')}
+}
+function dlHelp(t){
+  return `<details class="dlhelp" id="dlhelp"${IN_APP?' open':''}><summary>Download not working?</summary><div class="dh">
+    ${IN_APP?'<p><strong>You are in an in-app browser</strong> (Threads, Instagram, WhatsApp and similar), which often blocks downloads. Open this page in Chrome or Safari: tap the ⋯ or share menu, then "Open in browser".</p>':'<p>Some browsers and in-app views block downloads. Try these:</p>'}
+    <p><a href="gpx/${esc(t.id)}.gpx" target="_blank" rel="noopener">Open the GPX file in a new tab</a> and save it from there, or long-press the Download button and choose Download link.</p>
+    <p><button class="linkbtn" id="hCopyLink" type="button">Copy page link</button> <button class="linkbtn" id="hCopyText" type="button">Copy GPX text</button></p>
+  </div></details>`;
 }
 function splitsOf(t){
   if(!t.prof)buildProfile(t);const L=t.prof.L,out=[];
@@ -975,6 +1036,7 @@ function setSheet(s){
   g.addEventListener('pointerdown',e=>{y0=e.clientY;moved=false;g.setPointerCapture(e.pointerId)});
   g.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>28){moved=true;const i=order.indexOf(S.sheet);setSheet(order[Math.max(0,Math.min(2,i+(dy<0?1:-1)))]);y0=e.clientY}});
   g.addEventListener('pointerup',()=>{y0=null});
+  g.addEventListener('pointercancel',()=>{y0=null});g.addEventListener('lostpointercapture',()=>{y0=null});
   g.addEventListener('click',()=>{if(moved){moved=false;return}setSheet(S.sheet==='peek'?'half':S.sheet==='half'?'full':'peek')});
 }
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
@@ -996,7 +1058,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217g';
+const DATA_V='20261217i';
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});

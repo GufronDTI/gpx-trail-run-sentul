@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Paniisan → Pasir Pete</name><desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/paniisan-pasirpete.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 547 m, climb 7 m. Trail conditions change, check them before you run.</desc><link href="https://www.sentulultratrailrunningacademy.com/gpx/paniisan-pasirpete.gpx"><text>Sentul Ultra</text></link></metadata>
+  <trk>
+    <name>Paniisan → Pasir Pete</name>
+    <desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/paniisan-pasirpete.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 547 m, climb 7 m. Trail conditions change, check them before you run.</desc>
+    <trkseg>
+      <trkpt lat="-6.60678" lon="106.92619"><ele>832</ele></trkpt>
+      <trkpt lat="-6.60694" lon="106.92645"><ele>834</ele></trkpt>
+      <trkpt lat="-6.60712" lon="106.92661"><ele>836</ele></trkpt>
+      <trkpt lat="-6.60780" lon="106.92705"><ele>841</ele></trkpt>
+      <trkpt lat="-6.60792" lon="106.92749"><ele>828</ele></trkpt>
+      <trkpt lat="-6.60763" lon="106.92780"><ele>805</ele></trkpt>
+      <trkpt lat="-6.60752" lon="106.92800"><ele>786</ele></trkpt>
+      <trkpt lat="-6.60739" lon="106.92804"><ele>772</ele></trkpt>
+      <trkpt lat="-6.60723" lon="106.92821"><ele>768</ele></trkpt>
+      <trkpt lat="-6.60717" lon="106.92844"><ele>757</ele></trkpt>
+      <trkpt lat="-6.60708" lon="106.92855"><ele>756</ele></trkpt>
+      <trkpt lat="-6.60683" lon="106.92866"><ele>754</ele></trkpt>
+      <trkpt lat="-6.60683" lon="106.92883"><ele>754</ele></trkpt>
+      <trkpt lat="-6.60664" lon="106.92916"><ele>752</ele></trkpt>
+      <trkpt lat="-6.60665" lon="106.92923"><ele>750</ele></trkpt>
+      <trkpt lat="-6.60642" lon="106.92961"><ele>747</ele></trkpt>
+      <trkpt lat="-6.60619" lon="106.92981"><ele>746</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

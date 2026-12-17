@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Pasir Jambe → Hamerang</name><desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirjambe-hamerang.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1706 m, climb 320 m. Trail conditions change, check them before you run.</desc><link href="https://www.sentulultratrailrunningacademy.com/gpx/pasirjambe-hamerang.gpx"><text>Sentul Ultra</text></link></metadata>
+  <trk>
+    <name>Pasir Jambe → Hamerang</name>
+    <desc>Source: Sentul Ultra (https://www.sentulultratrailrunningacademy.com/gpx/pasirjambe-hamerang.gpx). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance 1706 m, climb 320 m. Trail conditions change, check them before you run.</desc>
+    <trkseg>
+      <trkpt lat="-6.60618" lon="106.93549"><ele>818</ele></trkpt>
+      <trkpt lat="-6.60687" lon="106.93569"><ele>817</ele></trkpt>
+      <trkpt lat="-6.60726" lon="106.93560"><ele>817</ele></trkpt>
+      <trkpt lat="-6.60739" lon="106.93563"><ele>816</ele></trkpt>
+      <trkpt lat="-6.60772" lon="106.93554"><ele>822</ele></trkpt>
+      <trkpt lat="-6.60804" lon="106.93525"><ele>842</ele></trkpt>
+      <trkpt lat="-6.60869" lon="106.93516"><ele>877</ele></trkpt>
+      <trkpt lat="-6.60891" lon="106.93519"><ele>881</ele></trkpt>
+      <trkpt lat="-6.60925" lon="106.93544"><ele>897</ele></trkpt>
+      <trkpt lat="-6.60949" lon="106.93550"><ele>904</ele></trkpt>
+      <trkpt lat="-6.60975" lon="106.93553"><ele>914</ele></trkpt>
+      <trkpt lat="-6.60990" lon="106.93549"><ele>916</ele></trkpt>
+      <trkpt lat="-6.61012" lon="106.93559"><ele>924</ele></trkpt>
+      <trkpt lat="-6.61042" lon="106.93549"><ele>938</ele></trkpt>
+      <trkpt lat="-6.61099" lon="106.93554"><ele>961</ele></trkpt>
+      <trkpt lat="-6.61119" lon="106.93547"><ele>961</ele></trkpt>
+      <trkpt lat="-6.61146" lon="106.93579"><ele>956</ele></trkpt>
+      <trkpt lat="-6.61201" lon="106.93580"><ele>953</ele></trkpt>
+      <trkpt lat="-6.61249" lon="106.93569"><ele>950</ele></trkpt>
+      <trkpt lat="-6.61285" lon="106.93538"><ele>960</ele></trkpt>
+      <trkpt lat="-6.61330" lon="106.93526"><ele>979</ele></trkpt>
+      <trkpt lat="-6.61367" lon="106.93537"><ele>982</ele></trkpt>
+      <trkpt lat="-6.61364" lon="106.93530"><ele>985</ele></trkpt>
+      <trkpt lat="-6.61408" lon="106.93571"><ele>994</ele></trkpt>
+      <trkpt lat="-6.61464" lon="106.93586"><ele>1006</ele></trkpt>
+      <trkpt lat="-6.61576" lon="106.93553"><ele>1054</ele></trkpt>
+      <trkpt lat="-6.61579" lon="106.93562"><ele>1058</ele></trkpt>
+      <trkpt lat="-6.61588" lon="106.93558"><ele>1064</ele></trkpt>
+      <trkpt lat="-6.61629" lon="106.93562"><ele>1080</ele></trkpt>
+      <trkpt lat="-6.61655" lon="106.93571"><ele>1083</ele></trkpt>
+      <trkpt lat="-6.61670" lon="106.93556"><ele>1087</ele></trkpt>
+      <trkpt lat="-6.61708" lon="106.93541"><ele>1090</ele></trkpt>
+      <trkpt lat="-6.61740" lon="106.93571"><ele>1090</ele></trkpt>
+      <trkpt lat="-6.61749" lon="106.93590"><ele>1091</ele></trkpt>
+      <trkpt lat="-6.61799" lon="106.93615"><ele>1106</ele></trkpt>
+      <trkpt lat="-6.61820" lon="106.93621"><ele>1111</ele></trkpt>
+      <trkpt lat="-6.61868" lon="106.93605"><ele>1123</ele></trkpt>
+      <trkpt lat="-6.61911" lon="106.93605"><ele>1129</ele></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

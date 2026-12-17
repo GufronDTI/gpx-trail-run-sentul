@@ -21,9 +21,11 @@ Landmarks: Start Abah Donny, Gunung Pancar, TWA Gunung Pancar, Paniisan, Pondok 
 
 ## GPX download
 
-The "Download GPX" button builds the file in your browser from this site's track data. The file contains the route name, a link and the name of the original source, and the track points with elevation (no timestamps). Tracks are simplified (4 to 8 m tolerance), so they are not exact copies of the original files. The "Source" button opens the original page.
+Every route has a plain file at `docs/gpx/<route-id>.gpx`, and the "Download GPX" button is a normal download link to it, which works in the widest range of browsers. On phones that support it there is also an "Open in app" button (share sheet, for example to Garmin Connect or Strava). Under "Download not working?" you can open the file in a new tab, copy the page link, or copy the GPX text. In-app browsers (Threads, Instagram, WhatsApp) often block downloads, so the page detects them and tells you to open the link in Chrome or Safari.
 
-Tracks from Komoot, Wikiloc, Gaia GPS, TraceDeTrail and Threads belong to the people who recorded them. If you own a route and want it removed, delete its entry from `docs/tracks.json` or open an issue in this repository.
+The files contain the route name, a link and the name of the original source, and the track points with elevation (no timestamps). Tracks are simplified (4 to 8 m tolerance), so they are not exact copies of the original files. Regenerate them with `python tools/make_gpx.py` after changing `docs/tracks.json`. The "Source" button opens the original page.
+
+Tracks from Komoot, Wikiloc, Gaia GPS, TraceDeTrail and Threads belong to the people who recorded them. If you own a route and want it removed, delete its entry from `docs/tracks.json` (and its file from `docs/gpx/`) or open an issue in this repository.
 
 Trail conditions change (stream crossings, fallen trees, closures). Check them before you run, and do not rely on a downloaded track as your only navigation.
 
