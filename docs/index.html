@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217u" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217u" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217v" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217v" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -535,7 +535,7 @@ function renderMain(){
     const n=sel.pts.length-1;
     cap(sel.mx[0],sel.my[0],'M',C.ink,C.panel);cap(sel.mx[n],sel.my[n],'F',C.panel,C.ink);
     const fx=sx(sel.mx[n]),fy=sy(sel.my[n]),tx=fmt(sel.dist/1000,2)+' km';
-    c.font='700 13px "IBM Plex Mono",monospace';c.lineWidth=4;c.strokeStyle=C.panel;c.fillStyle=C.ink;const twd=c.measureText(tx).width,lx=fx+14+twd>S.w-6?fx-14-twd:fx+14;c.strokeText(tx,lx,fy-12);c.fillText(tx,lx,fy-12);
+    c.font='700 13px "IBM Plex Mono",monospace';c.lineWidth=4;c.strokeStyle=C.panel;c.fillStyle=C.ink;const twd=c.measureText(tx).width,lx0=fx+14+twd>S.w-6?fx-14-twd:fx+14,lx=Math.max(6,Math.min(S.w-6-twd,lx0)),ly=Math.max(14,Math.min(S.h-(S.padB||0)-30,fy-12));c.strokeText(tx,lx,ly);c.fillText(tx,lx,ly);
   }
   /* landmarks */
   if(S.poi)drawPois();
@@ -597,10 +597,12 @@ function kmMarkers(t){
   const c=ctx,L=t.d[t.d.length-1],pxm=S.view.ppm*1000,step=[1,2,5,10,20].find(s=>s*pxm>=32&&L/(s*1000)<=30)||20;
   c.font='700 11px "IBM Plex Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';
   for(let k=step;k*1000<L-120;k+=step){
+    if((L-k*1000)*S.view.ppm<30)continue;   /* keep the finish flag free */
     const [x,y]=posAt(t,k*1000),px=sx(x),py=sy(y);if(px<-10||py<-10||px>S.w+10||py>S.h+10)continue;
     const on=S.kmSel!=null&&(S.kmSel===k-1||S.kmSel===k);
-    c.fillStyle=C.ink;c.strokeStyle=C.panel;c.lineWidth=2;c.beginPath();c.arc(px,py,on?9:8,0,7);c.fill();c.stroke();
-    c.fillStyle=C.panel;c.fillText(String(k),px,py+.5);
+    const lab=String(k),rr=Math.max(on?9:8,c.measureText(lab).width/2+4.5);
+    c.fillStyle=C.ink;c.strokeStyle=C.panel;c.lineWidth=2;c.beginPath();c.arc(px,py,rr,0,7);c.fill();c.stroke();
+    c.fillStyle=C.panel;c.fillText(lab,px,py+.5);
   }
   c.textAlign='left';c.textBaseline='alphabetic';
 }
@@ -642,7 +644,7 @@ function drawPois(){
   const c=ctx,boxes=[],items=[];
   for(const p of POIS){const [x,y]=poiPos(p);if(x<-30||y<-30||x>S.w+30||y>S.h+30)continue;items.push({p,x,y});boxes.push([x-12,y-12,x+12,y+12])}
   const hit=(b)=>boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
-  const inside=b=>b[0]>=4&&b[2]<=S.w-4&&b[1]>=4&&b[3]<=S.h-26;
+  const inside=b=>b[0]>=4&&b[2]<=S.w-4&&b[1]>=4&&b[3]<=S.h-26-(S.padB||0);
   c.font='600 13.5px "Barlow Semi Condensed","Arial Narrow",sans-serif';c.textBaseline='middle';
   const labels=[];
   items.sort((a,b)=>(b.p.id==='start')-(a.p.id==='start'));
@@ -863,6 +865,8 @@ function niceTicks(lo,hi,max){const span=hi-lo;for(const s of [10,20,25,50,100,2
 const PAD={l:40,r:12,t:14,b:20};
 function pgeom(t){
   const P=t.prof,lo=Math.floor((t.min-10)/25)*25,hi=Math.ceil((t.max+10)/25)*25;
+  pctx.font=`500 ${PW<520?12:11.5}px "IBM Plex Mono",monospace`;
+  PAD.l=Math.max(36,Math.ceil(Math.max(...niceTicks(lo,hi,PH<140?3:5).map(v=>pctx.measureText(fmt(v)).width)))+12);
   return{P,lo,hi,x:d=>PAD.l+(PW-PAD.l-PAD.r)*d/P.L,y:e=>PAD.t+(PH-PAD.t-PAD.b)*(1-(e-lo)/(hi-lo))};
 }
 let pbase=null,pbaseKey='';
@@ -883,7 +887,7 @@ function paintProfileBase(c,t){
   for(const v of niceTicks(lo,hi,PH<140?3:5)){const yy=Math.round(y(v))+.5;c.beginPath();c.moveTo(PAD.l,yy);c.lineTo(PW-PAD.r,yy);c.stroke();c.fillText(fmt(v),PAD.l-6,yy)}
   c.textAlign='center';c.textBaseline='top';
   const xs=[1,2,5,10,20].find(s=>(PW-PAD.l-PAD.r)*s*1000/P.L>=40)||20;
-  for(let k=0;k*xs*1000<=P.L;k++){const xx=x(k*xs*1000);c.fillText(k?fmt(k*xs,0):'0 km',Math.max(PAD.l+8,xx),PH-PAD.b+5)}
+  for(let k=0;k*xs*1000<=P.L;k++){const xx=x(k*xs*1000);c.fillText(k?fmt(k*xs,0):'0 km',Math.min(PW-12,Math.max(PAD.l+8,xx)),PH-PAD.b+5)}
   const kpx=x(1000)-x(0);
   if(S.kmSel!=null){const a=x(S.kmSel*1000),b2=x(Math.min(P.L,(S.kmSel+1)*1000));c.fillStyle=C.ink;c.globalAlpha=.12;c.fillRect(a,PAD.t,b2-a,PH-PAD.t-PAD.b);c.globalAlpha=1}
   if(kpx>=8){
@@ -1173,7 +1177,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217u';
+const DATA_V='20261217v';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 function loadBasemap(n){
   fetch('basemap.json?v='+DATA_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(bm=>{Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}});draw()})
