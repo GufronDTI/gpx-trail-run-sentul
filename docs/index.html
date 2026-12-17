@@ -10,12 +10,15 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217i" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217i" as="fetch" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="tracks.json?v=20261217j" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217j" as="fetch" crossorigin>
+<link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/BarlowSemiCondensed-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Barlow Semi Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/BarlowSemiCondensed-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/IBMPlexMono-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/IBMPlexSans.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 /* Layout idea: route list on the left, topographic map in the middle, elevation profile under the map. On phones the list becomes a drawer and the detail panel a bottom sheet. */
 :root{
   --bg:#eef1ec; --panel:#fafbf8; --ink:#16231c; --muted:#5a685f; --line:#d3dacf;
@@ -114,6 +117,7 @@ button{cursor:pointer}
 .mapwrap{position:relative;min-height:0;background:var(--bg);overflow:hidden}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #map:active{cursor:grabbing}
+#over{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ctl{position:absolute;display:flex;gap:6px}
 .ctl.tl{top:12px;left:12px;flex-wrap:wrap;max-width:calc(100% - 72px)}
 .ctl.tr{top:12px;right:12px;flex-direction:column}
@@ -262,6 +266,7 @@ button{cursor:pointer}
     <div class="list" id="list"></div>
     <details class="about" id="about"><summary>About, sources and disclaimer</summary><div class="ab">
       <p>Trail conditions change (stream crossings, fallen trees, closures). Check them before you run, and do not rely on a downloaded track as your only navigation. Tracks are simplified (4 to 8 m tolerance). Distance and climb for event (ITRA), Komoot and Gaia routes use the source's figures; the rest are computed from the GPX points. Data compiled 2026-12-17.</p>
+      <p>Anonymous visit counts use Cloudflare Web Analytics (no cookies, no tracking of individual visitors).</p>
       <p>Sources: <a href="https://www.sentulultratrailrunningacademy.com/gpxroutes.php" target="_blank" rel="noopener">Sentul Ultra</a>, <a href="https://tracedetrail.fr/en/event/sentul-gede-pangrango-100-ultra-2026" target="_blank" rel="noopener">TraceDeTrail</a> (ITRA), <a href="https://fonesport.id/GP100-2025/course-map" target="_blank" rel="noopener">F-One Sport</a>, <a href="https://www.threads.com/@anggriawan_s/post/DSj1FF7ERs3/" target="_blank" rel="noopener">UI Trail Race (Threads)</a>, <a href="https://www.komoot.com/highlight/7230055" target="_blank" rel="noopener">Komoot</a>, <a href="https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur" target="_blank" rel="noopener">Wikiloc</a>, <a href="https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/" target="_blank" rel="noopener">Gaia GPS</a>, Threads @agus_tom.</p>
       <p>Tracks recorded by other people belong to them. <a href="https://github.com/GufronDTI/gpx-trail-run-sentul/issues/new?title=Route%20report" target="_blank" rel="noopener">Report or request removal of a route</a> · <a href="https://github.com/GufronDTI/gpx-trail-run-sentul" target="_blank" rel="noopener">Source code</a></p>
     </div></details>
@@ -271,6 +276,7 @@ button{cursor:pointer}
   <main class="main">
     <section class="mapwrap" id="mapwrap">
       <canvas id="map" tabindex="0" role="application" aria-label="Trail route map. Drag to pan, scroll to zoom. Arrow keys pan, plus and minus zoom, zero fits all routes."></canvas>
+      <canvas id="over" aria-hidden="true"></canvas>
       <div class="ctl tl">
         <button class="tog fab" id="openList" type="button"><span aria-hidden="true">☰</span> Routes</button>
         <button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span><span id="tBaseT">Map</span></button>
@@ -330,9 +336,9 @@ const km=m=>fmt(m/1000,m<10000?2:1)+' km';
 const $=id=>document.getElementById(id);
 
 /* ---------- state ---------- */
-const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,fast:false,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
+const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},base:true,kmSel:null,poi:true,via:null,viaSet:null,dist:null,start:null,baseMode:0,fast:false,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
   view:{cx:0,cy:0,ppm:0.15},w:0,h:0,dpr:1,hover:null,hoverPoi:null,cursorD:null,popup:null,q:'',sort:'def'};
-let C={},reliefCv=null,reliefData=null,raf=0,fitBox=null;const BASE={};
+let C={},raf=0,fitBox=null;const BASE={};
 const BANDS={'10':['≤ 10 km',0,10],'21':['10–21',10,21],'42':['21–42',21,42],'43':['42+',42,1e9]};
 const passF=t=>(!S.dist||(t.dist/1000>BANDS[S.dist][1]&&t.dist/1000<=BANDS[S.dist][2]))&&(!S.start||t.startPoi===S.start);
 const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id))&&passF(t);
@@ -386,53 +392,25 @@ function buildProfile(t){
   t.prof={d,e,g,L};
 }
 
-/* ---------- relief ---------- */
-function b64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
-function hex(h){const v=parseInt(h.slice(1),16);return[v>>16,(v>>8)&255,v&255]}
-const RAMP_L=['#c9dfc4','#b4d3a9','#dcd9a8','#d6bf9a','#c9aa9a'].map(hex);
-const RAMP_D=['#1d3326','#27422f','#3d4a30','#4f4636','#5a4a45'].map(hex);
-function ramp(r,t){t=Math.max(0,Math.min(1,t))*(r.length-1);const i=Math.min(r.length-2,Math.floor(t)),f=t-i;return r[i].map((c,k)=>c+(r[i+1][k]-c)*f)}
-function buildRelief(){
-  if(!reliefData)return;
-  const {w,h}=reliefData,E=reliefData.E,A=reliefData.A;
-  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d'),img=cx.createImageData(w,h);
-  const val=(r,c)=>{if(r<0||c<0||r>=h||c>=w)return null;const i=r*w+c;return A[i]>0&&E[i]>0?E[i]:null};
-  const sm=new Float32Array(w*h).fill(NaN);
-  for(let r=0;r<h;r++)for(let c=0;c<w;c++){let s=0,n=0;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const v=val(r+dr,c+dc);if(v!=null){s+=v;n++}}if(n)sm[r*w+c]=s/n}
-  const R=C.dark?RAMP_D:RAMP_L,cell=0.0004*K;
-  for(let r=0;r<h;r++)for(let c=0;c<w;c++){
-    const i=r*w+c,a=A[i];if(!a||!E[i])continue;
-    const gx=((sm[i+1]||sm[i])-(sm[i-1]||sm[i]))/(2*cell),gy=((r+1<h?sm[i+w]||sm[i]:sm[i])-(r>0?sm[i-w]||sm[i]:sm[i]))/(2*cell);
-    let f=0.82+0.9*((gx+gy)*0.7);f=Math.max(0.55,Math.min(1.3,f));
-    const col=ramp(R,(E[i]-260)/(1170-260));
-    const o=i*4;img.data[o]=Math.min(255,col[0]*f);img.data[o+1]=Math.min(255,col[1]*f);img.data[o+2]=Math.min(255,col[2]*f);img.data[o+3]=a*0.92;
-  }
-  cx.putImageData(img,0,0);reliefCv=cv;
-}
-
 /* ---------- map canvas ---------- */
-const cv=$('map'),ctx=cv.getContext('2d'),wrap=$('mapwrap');
+const cv=$('map'),ctx=cv.getContext('2d'),wrap=$('mapwrap'),ov=$('over'),octx=ov.getContext('2d');
 const sx=x=>(x-S.view.cx)*S.view.ppm+S.w/2, sy=y=>(y-S.view.cy)*S.view.ppm+S.h/2;
 const wx=px=>(px-S.w/2)/S.view.ppm+S.view.cx, wy=py=>(py-S.h/2)/S.view.ppm+S.view.cy;
 function resize(){
   const r=wrap.getBoundingClientRect();S.dpr=Math.min(2,window.devicePixelRatio||1);
-  S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);cv.width=Math.round(S.w*S.dpr);cv.height=Math.round(S.h*S.dpr);
+  S.w=Math.max(1,r.width);S.h=Math.max(1,r.height);cv.width=Math.round(S.w*S.dpr);cv.height=Math.round(S.h*S.dpr);ov.width=cv.width;ov.height=cv.height;
   if(fitBox&&!S.userMoved)fit(fitBox.b,fitBox.pad,false);
   draw();
 }
 function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;render()})}
 function niceStep(arr,minPx){for(const s of arr)if(s*K*S.view.ppm>=minPx)return s;return arr[arr.length-1]}
 
-function render(){
+function render(){renderMain();drawOver()}
+function renderMain(){
   const c=ctx,W=S.w,H=S.h;c.setTransform(S.dpr,0,0,S.dpr,0,0);
   c.fillStyle=C.bg;c.fillRect(0,0,W,H);
   /* basemap */
   if(S.base)drawBase();
-  /* relief */
-  if(S.relief&&reliefCv){
-    const r=reliefData,x0=sx(X(r.lon0)),x1=sx(X(r.lon1)),y0=sy(Y(r.lat1)),y1=sy(Y(r.lat0));
-    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(reliefCv,x0,y0,x1-x0,y1-y0);
-  }
   /* graticule */
   const stepD=niceStep([0.001,0.002,0.005,0.01,0.02,0.05,0.1],110);
   c.lineWidth=1;c.strokeStyle=C.line;c.globalAlpha=S.base?.3:.65;c.fillStyle=C.muted;c.font='500 11.5px "IBM Plex Mono",monospace';
@@ -450,7 +428,7 @@ function render(){
   /* unselected routes */
   for(const t of vis){
     if(t===sel)continue;
-    const dim=sel?(S.base?0.55:0.3):0.92,hov=S.hover===t;
+    const dim=sel?(S.base?0.55:0.3):0.92,hov=false;
     stroke(t,hov?4:(sel?2:2.6),gcol(t.group),hov?1:dim,hov||S.base?C.panel:null);
   }
   /* selected route */
@@ -480,45 +458,51 @@ function render(){
     const fx=sx(sel.mx[n]),fy=sy(sel.my[n]),tx=fmt(sel.dist/1000,2)+' km';
     c.font='700 13px "IBM Plex Mono",monospace';c.lineWidth=4;c.strokeStyle=C.panel;c.fillStyle=C.ink;const twd=c.measureText(tx).width,lx=fx+14+twd>S.w-6?fx-14-twd:fx+14;c.strokeText(tx,lx,fy-12);c.fillText(tx,lx,fy-12);
   }
-  /* profile cursor */
-  if(sel&&S.cursorD!=null){
-    const [x,y]=posAt(sel,S.cursorD),px=sx(x),py=sy(y);
-    c.fillStyle=C.panel;c.strokeStyle=C.ink;c.lineWidth=3;c.beginPath();c.arc(px,py,8,0,7);c.fill();c.stroke();
-    c.fillStyle=C.ink;c.beginPath();c.arc(px,py,3,0,7);c.fill();
-  }
   /* landmarks */
   if(S.poi)drawPois();
   scaleBar();
   if(S.baseLoading&&S.base){S.baseLoading=false;ctx.font='600 12px "IBM Plex Sans",sans-serif';const t0='Loading basemap…',w0=ctx.measureText(t0).width+20;ctx.fillStyle=C.ink;ctx.beginPath();ctx.roundRect(S.w/2-w0/2,S.h-58,w0,24,12);ctx.fill();ctx.fillStyle=C.panel;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t0,S.w/2,S.h-45.5);ctx.textAlign='left';ctx.textBaseline='alphabetic'}
 }
-function baseImg(z){
-  const b=BASE[z];if(!b)return null;
-  if(!b.img){b.img=new Image();b.img.decoding='async';b.img.onload=()=>{S.baseLoading=false;draw()};b.img.src=b.file+'?v='+DATA_V}
-  if(!b.img.complete||!b.img.naturalWidth){S.baseLoading=true;return null}
-  if(!C.dark)return b.img;
-  if(!b.dark){
-    const cv2=document.createElement('canvas');cv2.width=b.img.naturalWidth;cv2.height=b.img.naturalHeight;const x=cv2.getContext('2d');
-    x.filter='invert(1) hue-rotate(180deg) saturate(.6) brightness(.72) contrast(.95)';x.drawImage(b.img,0,0);
-    b.dark=cv2;b.darkOk=x.filter!=='none';
+/* Overlay layer: hover highlight and profile cursor, so they never force a full map redraw */
+function drawOver(){
+  const c=octx;c.setTransform(S.dpr,0,0,S.dpr,0,0);c.clearRect(0,0,S.w,S.h);
+  if(snapView)return;
+  c.lineJoin='round';c.lineCap='round';
+  const sel=S.tracks.find(t=>t.id===S.sel),h=S.hover;
+  if(h&&h!==sel&&isVis(h))stroke(h,4,gcol(h.group),1,C.panel,c);
+  if(sel&&S.cursorD!=null&&isVis(sel)){
+    const [x,y]=posAt(sel,S.cursorD),px=sx(x),py=sy(y);
+    c.fillStyle=C.panel;c.strokeStyle=C.ink;c.lineWidth=3;c.beginPath();c.arc(px,py,8,0,7);c.fill();c.stroke();
+    c.fillStyle=C.ink;c.beginPath();c.arc(px,py,3,0,7);c.fill();
   }
-  return b.dark;
+}
+function baseImg(z,load){
+  const b=BASE[z];if(!b)return null;
+  const dk=C.dark&&b.dark,key=dk?'imgD':'img';
+  if(!b[key]){
+    if(!load)return null;
+    const im=new Image();im.decoding='async';im.onload=()=>{S.baseLoading=false;draw()};im.src=(dk?b.dark:b.file)+'?v='+DATA_V;b[key]=im;
+  }
+  const im=b[key];
+  if(!im.complete||!im.naturalWidth){if(load)S.baseLoading=true;return null}
+  return im;
 }
 function drawBase(){
   const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=S.fast?'low':'medium';
   const muted=S.baseMode===1;if(muted&&!S.fast)c.filter='grayscale(.8) brightness(1.05) contrast(.85)';
-  const MIN={13:0,14:0.07,15:0.15,16:0.3},list=[];
-  for(const z of [16,15,14,13]){
+  const MIN={12:0,13:0.03,14:0.07,15:0.15,16:0.3},list=[];let first=true;
+  for(const z of [16,15,14,13,12]){
     const b=BASE[z];if(!b||S.view.ppm<MIN[z])continue;
     const x0=sx(X(b.lon0)),x1=sx(X(b.lon1)),y0=sy(Y(b.lat1)),y1=sy(Y(b.lat0));
     if(x1<0||x0>S.w||y1<0||y0>S.h)continue;
-    const im=baseImg(z);if(!im)continue;
+    const im=baseImg(z,first||z===12);first=false;if(!im)continue;
     list.push([b,im,x0,y0,x1,y1]);
     if(x0<=0&&y0<=0&&x1>=S.w&&y1>=S.h)break;   /* this layer covers the screen: lower layers are not needed */
   }
   for(let i=list.length-1;i>=0;i--){
     const [b,im,x0,y0,x1,y1]=list[i],iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,kx=iw/(x1-x0),ky=ih/(y1-y0);
     const vx0=Math.max(0,x0),vy0=Math.max(0,y0),vx1=Math.min(S.w,x1),vy1=Math.min(S.h,y1);
-    c.globalAlpha=(C.dark&&b.dark&&!b.darkOk?.45:1)*(muted?.6:1);
+    c.globalAlpha=muted?.6:1;
     c.drawImage(im,(vx0-x0)*kx,(vy0-y0)*ky,(vx1-vx0)*kx,(vy1-vy0)*ky,vx0,vy0,vx1-vx0,vy1-vy0);
   }
   c.globalAlpha=1;c.filter='none';
@@ -535,8 +519,8 @@ function kmMarkers(t){
   c.textAlign='left';c.textBaseline='alphabetic';
 }
 function inView(t){const b=t.box,x0=sx(b[0]),x1=sx(b[2]),y0=sy(b[1]),y1=sy(b[3]);return x1>-20&&x0<S.w+20&&y1>-20&&y0<S.h+20}
-function stroke(t,w,col,alpha,halo){
-  const c=ctx;c.globalAlpha=alpha;
+function stroke(t,w,col,alpha,halo,cc){
+  const c=cc||ctx;c.globalAlpha=alpha;
   const path=()=>{c.beginPath();const n=t.mx.length;let px=0,py=0;for(let i=0;i<n;i++){const x=sx(t.mx[i]),y=sy(t.my[i]);if(i===0){c.moveTo(x,y);px=x;py=y;continue}const dx=x-px,dy=y-py;if(i<n-1&&dx*dx+dy*dy<2.25)continue;c.lineTo(x,y);px=x;py=y}};
   if(halo&&!S.fast){c.strokeStyle=halo;c.lineWidth=w+3;path();c.stroke()}
   c.strokeStyle=col;c.lineWidth=w;path();c.stroke();c.globalAlpha=1;
@@ -690,7 +674,7 @@ function snapBegin(){
 function snapSchedule(){clearTimeout(panT);panT=setTimeout(()=>{snapView=null;draw()},140)}
 function panFrame(){
   if(panRaf)return;
-  panRaf=requestAnimationFrame(()=>{panRaf=0;if(!snapView)return;
+  panRaf=requestAnimationFrame(()=>{panRaf=0;if(!snapView)return;drawOver();
     const c=ctx,k=S.view.ppm/snapView.ppm,d=S.dpr;
     c.setTransform(1,0,0,1,0,0);c.fillStyle=C.bg;c.fillRect(0,0,cv.width,cv.height);
     c.drawImage(snap,(S.w/2*(1-k)+(snapView.cx-S.view.cx)*S.view.ppm)*d,(S.h/2*(1-k)+(snapView.cy-S.view.cy)*S.view.ppm)*d,cv.width*k,cv.height*k);
@@ -723,7 +707,7 @@ function hover(x,y){
     cv.style.cursor=(p||h)?'pointer':'';
     if(p)showTip(p.name+' · '+p.kind,x,y);else if(h)showTip(h.t.name+' · '+km(h.t.dist),x,y);else hideTip();
     if(prev!==S.cursorD)drawProfile();
-    if(ph!==S.hover||pp!==S.hoverPoi||prev!==S.cursorD)draw();
+    if(pp!==S.hoverPoi)draw();else if(ph!==S.hover||prev!==S.cursorD)drawOver();
   });
 }
 function click(x,y){
@@ -794,11 +778,18 @@ function pgeom(t){
   const P=t.prof,lo=Math.floor((t.min-10)/25)*25,hi=Math.ceil((t.max+10)/25)*25;
   return{P,lo,hi,x:d=>PAD.l+(PW-PAD.l-PAD.r)*d/P.L,y:e=>PAD.t+(PH-PAD.t-PAD.b)*(1-(e-lo)/(hi-lo))};
 }
+let pbase=null,pbaseKey='';
 function drawProfile(){
   const t=S.tracks.find(t=>t.id===S.sel);
   if(!t||!PW){return}
   if(!t.prof)buildProfile(t);
-  const c=pctx,{P,lo,hi,x,y}=pgeom(t);c.clearRect(0,0,PW,PH);
+  const d=pc.width/PW,key=[t.id,PW,PH,pc.width,C.ink,C.panel,S.kmSel,t.pts.length].join('|');
+  if(key!==pbaseKey||!pbase){pbaseKey=key;pbase=pbase||document.createElement('canvas');pbase.width=pc.width;pbase.height=pc.height;const bc=pbase.getContext('2d');bc.setTransform(d,0,0,d,0,0);paintProfileBase(bc,t)}
+  const c=pctx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,pc.width,pc.height);c.drawImage(pbase,0,0);c.setTransform(d,0,0,d,0,0);
+  paintProfileCursor(c,t);
+}
+function paintProfileBase(c,t){
+  const {P,lo,hi,x,y}=pgeom(t);
   const fs=PW<520?12:11.5;c.font=`500 ${fs}px "IBM Plex Mono",monospace`;c.textBaseline='middle';c.lineWidth=1;
   /* grid */
   c.strokeStyle=C.line;c.fillStyle=C.muted;c.textAlign='right';
@@ -823,14 +814,27 @@ function drawProfile(){
     c.globalAlpha=1;c.strokeStyle=col;c.lineWidth=2.4;c.lineCap='round';c.beginPath();c.moveTo(x(P.d[i-1]),y(P.e[i-1]));c.lineTo(x(P.d[i]),y(P.e[i]));c.stroke();
   }
   /* landmarks along the route */
-  c.font='600 11.5px "Barlow Semi Condensed",sans-serif';c.textAlign='center';c.textBaseline='alphabetic';
-  let lastX=-99;
-  for(const m of poiOnTrack(t).sort((a,b)=>a.d-b.d)){
-    const xx=x(m.d),yy=y(eleAt(t,m.d));
-    c.fillStyle=C.ink;c.strokeStyle=C.panel;c.lineWidth=2;c.beginPath();c.arc(xx,yy,4,0,7);c.fill();c.stroke();
-    if(xx-lastX>70){const tx=Math.max(PAD.l+30,Math.min(PW-PAD.r-30,xx));c.lineWidth=3.5;c.strokeStyle=C.panel;c.fillStyle=C.ink;c.strokeText(m.p.name,tx,Math.max(PAD.t+8,yy-10));c.fillText(m.p.name,tx,Math.max(PAD.t+8,yy-10));lastX=xx}
+  c.font=`600 ${PW<520?12:11.5}px "Barlow Semi Condensed",sans-serif`;c.textAlign='left';c.textBaseline='middle';
+  {
+    const ms=poiOnTrack(t).sort((a,b)=>a.d-b.d),placed=[],top=PAD.t,bot=PH-PAD.b,dots=ms.map(m=>[x(m.d),y(eleAt(t,m.d))]);
+    dots.forEach(([xx,yy])=>{c.fillStyle=C.ink;c.strokeStyle=C.panel;c.lineWidth=2;c.beginPath();c.arc(xx,yy,4,0,7);c.fill();c.stroke()});
+    ms.forEach((m,i)=>{
+      const [xx,yy]=dots[i],w=c.measureText(m.p.name).width,h=14;
+      /* try above the dot, higher above, beside it, then below; keep the first spot that overlaps nothing */
+      const cands=[[xx-w/2,yy-14],[xx-w/2,yy-28],[xx+8,yy-4],[xx-w-8,yy-4],[xx+8,yy+14],[xx-w-8,yy+14],[xx-w/2,yy+16],[xx-w/2,yy+30]];
+      for(const [lx0,ly] of cands){
+        const lx=Math.max(PAD.l+2,Math.min(PW-PAD.r-w-2,lx0)),r=[lx-2,ly-h/2,lx+w+2,ly+h/2];
+        if(r[1]<top-2||r[3]>bot)continue;
+        if(placed.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]))continue;
+        if(dots.some(([ox,oy],j)=>j!==i&&ox>r[0]-4&&ox<r[2]+4&&oy>r[1]-4&&oy<r[3]+4))continue;
+        placed.push(r);c.lineWidth=3.5;c.strokeStyle=C.panel;c.fillStyle=C.ink;c.strokeText(m.p.name,lx,ly);c.fillText(m.p.name,lx,ly);break;
+      }
+    });
+    c.textAlign='center';c.textBaseline='alphabetic';
   }
-  /* cursor */
+}
+function paintProfileCursor(c,t){
+  const {P,x,y}=pgeom(t);
   if(S.cursorD!=null){
     const d=Math.max(0,Math.min(P.L,S.cursorD)),xx=x(d),e=eleAt(t,d),k=Math.min(P.g.length-1,Math.round(d/P.L*(P.g.length-1))),g=P.g[k];
     c.strokeStyle=C.ink;c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(xx,PAD.t);c.lineTo(xx,PH-PAD.b);c.stroke();c.setLineDash([]);
@@ -857,11 +861,11 @@ function poiOnTrack(t){
 function profPtr(e){
   const t=S.tracks.find(t=>t.id===S.sel);if(!t||!t.prof)return;
   const r=pc.getBoundingClientRect(),px=e.clientX-r.left,f=(px-PAD.l)/(PW-PAD.l-PAD.r);
-  S.cursorD=Math.max(0,Math.min(1,f))*t.prof.L;drawProfile();draw();
+  S.cursorD=Math.max(0,Math.min(1,f))*t.prof.L;drawProfile();drawOver();
 }
 pc.addEventListener('pointermove',profPtr);pc.addEventListener('pointerdown',e=>{pc.setPointerCapture(e.pointerId);profPtr(e)});
-pc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){S.cursorD=null;drawProfile();draw()}});
-pc.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){S.cursorD=null;drawProfile();draw()}});
+pc.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){S.cursorD=null;drawProfile();drawOver()}});
+pc.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){S.cursorD=null;drawProfile();drawOver()}});
 
 /* ---------- detail panel ---------- */
 function renderDetail(){
@@ -892,7 +896,7 @@ function renderDetail(){
 function gpxOf(t){
   const x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   const desc=`Source: ${t.by} (${t.src}). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance ${Math.round(t.dist)} m, climb ${t.gain} m. Trail conditions change, check them before you run.`;
-  const pts=t.pts.map(p=>`<trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}"><ele>${p[2]}</ele></trkpt>`).join('\n      ');
+  const pts=t.pts.map(p=>`<trkpt lat="${p[0].toFixed(5)}" lon="${p[1].toFixed(5)}"><ele>${p[2]}</ele></trkpt>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>${x(t.name)}</name><desc>${x(desc)}</desc><link href="${x(t.src)}"><text>${x(t.by)}</text></link></metadata>
@@ -1052,13 +1056,14 @@ document.addEventListener('keydown',e=>{
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==(S.sel||'')&&(S.by[id]||!id))select(id||null,!!id)});
 new ResizeObserver(()=>{resize();sizeProfile();drawProfile()}).observe(wrap);
 new ResizeObserver(()=>{sizeProfile();drawProfile()}).observe(pc);
-function themeChanged(){readColors();buildRelief();renderChips();renderLegend();renderList();renderDetail();draw();drawProfile()}
+function themeChanged(){readColors();renderChips();renderLegend();renderList();renderDetail();draw();drawProfile()}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themeChanged);
 new MutationObserver(themeChanged).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217i';
+const DATA_V='20261217j';
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
@@ -1079,5 +1084,6 @@ Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.jso
 });
 })();
 </script>
+<script>if(location.hostname==='gufrondti.github.io'){const b=document.createElement('script');b.defer=true;b.src='https://static.cloudflareinsights.com/beacon.min.js';b.setAttribute('data-cf-beacon','{"token": "e50d36be785d4d9f911445e4e2163529"}');document.body.appendChild(b)}</script>
 </body>
 </html>

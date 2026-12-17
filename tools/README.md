@@ -8,3 +8,5 @@ These scripts built `docs/tracks.json` and the basemap images. They are kept for
 Raw inputs came from the sources listed in the README (Sentul Ultra GPX pages, TraceDeTrail ITRA traces, public Gaia GPS track pages, public Drive folders). Convert the stitched JPEGs to WebP after running the tile script.
 
 - `make_gpx.py`: writes one `docs/gpx/<id>.gpx` per track from `docs/tracks.json`. Run it from the repository root after every data change.
+
+- `make_dark_and_z12.py`: builds `base12.webp` and the pre-darkened `base*-dark.webp` images from the stitched basemap (run after `make_basemap_tiles.py`; needs Pillow and numpy).

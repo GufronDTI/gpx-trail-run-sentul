@@ -11,7 +11,7 @@ tot=0
 for t in T:
     x=lambda v:escape(str(v),{'"':'&quot;'})
     desc=f"Source: {t['by']} ({t['src']}). Track simplified (4 to 8 m tolerance) by GPX Trail Run Sentul. Distance {round(t['dist'])} m, climb {t['gain']} m. Trail conditions change, check them before you run."
-    pts='\n      '.join(f'<trkpt lat="{p[0]:.5f}" lon="{p[1]:.5f}"><ele>{p[2]}</ele></trkpt>' for p in t['pts'])
+    pts='\n'.join(f'<trkpt lat="{p[0]:.5f}" lon="{p[1]:.5f}"><ele>{p[2]}</ele></trkpt>' for p in t['pts'])
     out=f'''<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="GPX Trail Run Sentul" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata><name>{x(t['name'])}</name><desc>{x(desc)}</desc><link href="{x(t['src'])}"><text>{x(t['by'])}</text></link></metadata>
