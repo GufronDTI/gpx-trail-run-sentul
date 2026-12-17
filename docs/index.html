@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217o" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217o" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217p" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217p" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -499,14 +499,18 @@ function baseImg(z,load){
 function drawBase(){
   const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality=S.fast?'low':'medium';
   const muted=S.baseMode===1;if(muted&&!S.fast)c.filter='grayscale(.8) brightness(1.05) contrast(.85)';
-  const MIN={12:0,13:0.03,14:0.07,15:0.15,16:0.3},list=[];let first=true;
-  for(const z of [16,15,14,13,12]){
+  const MIN={10:0,11:0,12:0,13:0.03,14:0.07,15:0.15,16:0.3},list=[];let first=true,coveredAbove=false;
+  for(const z of [16,15,14,13,12,11,10]){
     const b=BASE[z];if(!b||S.view.ppm<MIN[z])continue;
     const x0=sx(X(b.lon0)),x1=sx(X(b.lon1)),y0=sy(Y(b.lat1)),y1=sy(Y(b.lat0));
     if(x1<0||x0>S.w||y1<0||y0>S.h)continue;
-    const im=baseImg(z,first||z===12);first=false;if(!im)continue;
+    const covers=x0<=0&&y0<=0&&x1>=S.w&&y1>=S.h;
+    /* load a layer only while no sharper layer is already known to cover the screen (z12 is always the first fallback) */
+    const im=baseImg(z,first||z===12||!coveredAbove);first=false;
+    if(covers)coveredAbove=true;
+    if(!im)continue;
     list.push([b,im,x0,y0,x1,y1]);
-    if(x0<=0&&y0<=0&&x1>=S.w&&y1>=S.h)break;   /* this layer covers the screen: lower layers are not needed */
+    if(covers)break;   /* this layer covers the screen: lower layers are not needed */
   }
   for(let i=list.length-1;i>=0;i--){
     const [b,im,x0,y0,x1,y1]=list[i],iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,kx=iw/(x1-x0),ky=ih/(y1-y0);
@@ -1082,7 +1086,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217o';
+const DATA_V='20261217p';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */

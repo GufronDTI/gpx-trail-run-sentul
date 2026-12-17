@@ -33,7 +33,7 @@ def dark(img):
     return Image.fromarray((out * 255 + .5).astype(np.uint8))
 for z, b in bm.items():
     fn = f'base{z}-dark.webp'
-    dark(Image.open(D + b['file']).convert('RGB')).save(D + fn, 'WEBP', quality={'12': 60, '13': 68, '14': 70, '15': 72, '16': 72}[z], method=6)
+    dark(Image.open(D + b['file']).convert('RGB')).save(D + fn, 'WEBP', quality={'10': 55, '11': 58, '12': 60, '13': 68, '14': 70, '15': 72, '16': 72}[z], method=6)
     b['dark'] = fn
 json.dump(bm, open(D + 'basemap.json', 'w'))
 print('done')
