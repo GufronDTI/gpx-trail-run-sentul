@@ -1,6 +1,6 @@
 /* Offline cache.
    Images, fonts and GPX files: cache first. Page and data: show the cached copy at once and refresh it in the background. */
-const V='gtrs-20261217j';
+const V='gtrs-20261217k';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

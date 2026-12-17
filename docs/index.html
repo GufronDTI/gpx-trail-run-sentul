@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPX Trail Run Sentul</title>
-<meta name="description" content="Interactive map of 78 GPX trail run routes in the Sentul hills near Bogor: event courses (SGP100, UI Trail Race, Lintas Sentul, Sentul Pandemic Ultra), Sentul Ultra training routes and community recordings, with elevation profiles, 1 km markers, per-km splits and GPX download.">
+<meta name="description" content="Interactive map of 86 GPX trail run routes in the Sentul hills near Bogor: event courses (SGP100, UI Trail Race, Lintas Sentul, Sentul Pandemic Ultra), Sentul Ultra training routes and community recordings, with elevation profiles, 1 km markers, per-km splits and GPX download.">
 <meta property="og:title" content="GPX Trail Run Sentul">
-<meta property="og:description" content="78 trail run routes around Abah Donny, Gunung Pancar, Cisadon and Rawa Gede on a topographic map. Elevation profile, 1 km markers, GPX download.">
+<meta property="og:description" content="86 trail run routes around Abah Donny, Gunung Pancar, Cisadon and Rawa Gede on a topographic map. Elevation profile, 1 km markers, GPX download.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217j" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217j" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217k" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217k" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -1062,7 +1062,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217j';
+const DATA_V='20261217k';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
