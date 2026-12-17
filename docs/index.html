@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217k" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217k" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217l" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217l" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -109,7 +109,8 @@ button{cursor:pointer}
 .linkbtn{background:none;border:0;color:var(--ink);text-decoration:underline;padding:6px 4px;min-height:36px;font-size:12px}
 .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;max-width:calc(100% - 32px);background:var(--ink);color:var(--panel);padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.3)}
 .tip1{position:absolute;left:12px;top:64px;z-index:5;width:min(300px,calc(100% - 84px));background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;box-shadow:0 6px 24px rgb(0 0 0/.2);display:flex;gap:10px;align-items:flex-start}
-.tip1 button{flex:none;border:0;background:none;font-size:20px;line-height:1;min-width:36px;min-height:36px}
+.tip1{cursor:pointer}
+.tip1 button{flex:none;border:0;background:none;font-size:20px;line-height:1;min-width:44px;min-height:44px;margin:-8px -8px -8px 0;cursor:pointer}
 .stats dt,.legend .sn,.legend .note,.pop .acc,.pop .h,.row .st,.tw th,.badge,.chip small,.ser>summary small,.legend summary{font-size:12px}
 .attr{font-size:11px}
 
@@ -1062,7 +1063,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217k';
+const DATA_V='20261217l';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
@@ -1075,7 +1076,9 @@ Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.jso
   const h=location.hash.slice(1),id0=S.by[h]?h:'abahdonny-paniisan';select(id0);
   if(mobile())setSheet('peek');
   $('fdet').open=!mobile();
-  try{if(!localStorage.getItem('gtrs-tip')){$('tip1').hidden=false;$('tip1x').onclick=()=>{$('tip1').hidden=true;try{localStorage.setItem('gtrs-tip','1')}catch(e){}}}}catch(e){}
+  {const tp=$('tip1');let seen=false;try{seen=!!localStorage.getItem('gtrs-tip')}catch(e){}
+   if(!seen){tp.hidden=false;let tm=0;const close=()=>{clearTimeout(tm);tp.hidden=true;try{localStorage.setItem('gtrs-tip','1')}catch(e){}};
+     tm=setTimeout(close,6000);['pointerdown','click'].forEach(ev=>tp.addEventListener(ev,e=>{e.stopPropagation();close()}));cv.addEventListener('pointerdown',close,{once:true})}}
   if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
   fitBox={b:S.by[id0].box,pad:60};S.userMoved=false;fit(fitBox.b,60,false);
   sizeProfile();drawProfile();
