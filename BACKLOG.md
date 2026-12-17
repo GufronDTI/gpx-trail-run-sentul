@@ -9,7 +9,7 @@ Built already: `tools/check.mjs` (smoke test), `tools/ship.sh` (commit, push, wa
 - [ ] **`tools/add_track.py <ITRA id | gpx file> "name" series`**: fetch, simplify, add to `tracks.json`, write the GPX, update the counts, print one line. Adding GP100, UI 2025 and the Garuda to Cisadon slice each took 6 to 10 calls.
 - [ ] **`tools/validate.py`**: the data checks that were run inline (duplicate ids, GPX point counts vs data, jumps over 1.5 km, distance and climb sanity, source links). Prints "OK" or only the problems.
 - [ ] **`tools/outline.py`**: list the functions and CSS blocks of the single-file `docs/index.html` with line numbers, so only the needed lines get read. Alternative: split the file into CSS and JS parts with a small build step.
-- [ ] **`?debug` mode in the page**: expose the app state (`S`, `BASE`, helpers) so tests can call functions directly instead of working around the closure.
+- [ ] **More of the `?debug` hook**: `?debug` now exposes label placement only; expose more of the app state (`S`, `BASE`, helpers) if tests need it.
 - [ ] **`PROJECT_NOTES.md`**: one page with paths, commands, conventions and decisions (answers in English, noreply git identity, no PM audit file, how to run the tools), so a summarized conversation does not re-derive them.
 
 ## Product

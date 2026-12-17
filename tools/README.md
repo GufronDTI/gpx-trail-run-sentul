@@ -14,6 +14,6 @@ Raw inputs came from the sources listed in the README (Sentul Ultra GPX pages, T
 
 ## Daily tools
 
-- `node tools/check.mjs [--live] [--quick] [--shots]`: headless smoke test (no dependencies, needs Chrome or Edge). Checks data and GPX files, opens every route, filters and edge cases, speed, phone layouts at 412 and 320 px, the first-run tip, and page errors. Prints one line per suite and only the failures.
+- `node tools/check.mjs [--live] [--quick] [--shots] [--layout] [--full]`: headless smoke test (no dependencies, needs Chrome or Edge). Checks data and GPX files, opens every route, filters and edge cases, speed, phone layouts at 412 and 320 px, that every landmark label fits on the elevation profile (via the page's `?debug` hook), the first-run tip, and page errors. Prints one line per suite and only the failures. `--layout` adds a scan of clipped text, off-screen items and overlapping controls over 7 screen sizes and 6 UI states (about 5 minutes). `--eval="js" --size=WxH` runs a JS expression in the page and prints the result.
 - `python tools/bump.py [--counts] [--gpx] [--dry]`: new cache version in `index.html` and `sw.js`; `--counts` syncs the route count in the README and meta tags; `--gpx` regenerates the GPX files.
 - `tools/ship.sh "message" [marker]`: commit, push and wait until the new version is live (default marker: the current version). Prints `live after Ns`.

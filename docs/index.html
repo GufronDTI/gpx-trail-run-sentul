@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217v" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217v" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217w" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217w" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -266,7 +266,7 @@ button{cursor:pointer}
   .lyr{display:none;position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);right:66px;z-index:8;flex-direction:column;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgb(0 0 0/.28)}
   .lyr.open{display:flex}
   .lyr .tog{min-height:48px;width:100%;justify-content:flex-start;box-shadow:none;font-size:14px;padding:0 14px}
-  .legend{left:10px;bottom:calc(var(--sh,0px) + 10px)}
+  .legend{left:10px;bottom:calc(var(--sh,0px) + 10px);max-height:calc(100vh - var(--sh,0px) - 150px);max-height:calc(100dvh - var(--sh,0px) - 150px);overflow-y:auto}
   .attr{bottom:calc(var(--sh,0px) + 6px)}
   .toast{bottom:calc(var(--sh,0px) + 14px)}
   .tip1{top:70px}
@@ -422,6 +422,7 @@ const BANDS={'10':['≤ 10 km',0,10],'21':['10–21',10,21],'42':['21–42',21,4
 const passF=t=>(!S.dist||(t.dist/1000>BANDS[S.dist][1]&&t.dist/1000<=BANDS[S.dist][2]))&&(!S.start||t.startPoi===S.start);
 const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id))&&passF(t);
 const mobile=()=>matchMedia('(max-width:820px)').matches;
+const DEBUG=/[?&]debug\b/.test(location.search),DBG={prof:[],clip:[]};if(DEBUG)window.__dbg=DBG;   /* ?debug exposes label placement for tools/check.mjs */
 let fastT=0,snap=null,snapView=null,panT=0,panRaf=0,hoverRaf=0,hoverXY=null;
 function markFast(){S.fast=true;clearTimeout(fastT);fastT=setTimeout(()=>{S.fast=false;draw()},180)}
 
@@ -834,8 +835,10 @@ function openPop(p){
   pop.querySelector('h3').textContent=p.name;pop.querySelector('.kind').textContent=p.kind;
   pop.querySelectorAll('dd')[3].textContent=p.src;pop.querySelector('.note').textContent=p.note;pop.querySelector('.note').style.cssText='font-size:12.5px';
   pop.hidden=false;
-  const [x,y]=poiPos(p),pw=Math.min(290,S.w-24),ph=pop.offsetHeight;
-  let left=x+18,top=y-ph/2;if(left+pw>S.w-12)left=x-18-pw;left=Math.max(12,left);top=Math.max(12,Math.min(S.h-ph-12,top));
+  /* keep the card inside the part of the map that is not covered by the bottom sheet; scroll inside it when it is taller */
+  const availH=S.h-(S.padB||0)-24;pop.style.maxHeight=Math.max(120,availH)+'px';pop.style.overflowY='auto';
+  const [x,y]=poiPos(p),pw=mobile()?S.w-24:Math.min(290,S.w-24),ph=pop.offsetHeight;
+  let left=x+18,top=y-ph/2;if(left+pw>S.w-12)left=x-18-pw;left=Math.max(12,left);top=Math.max(12,Math.min(S.h-(S.padB||0)-ph-12,top));
   pop.style.left=left+'px';pop.style.top=top+'px';
   pop.querySelector('.x').onclick=closePop;
   pop.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{select(b.dataset.r,true)});
@@ -884,10 +887,10 @@ function paintProfileBase(c,t){
   const fs=PW<520?12:11.5;c.font=`500 ${fs}px "IBM Plex Mono",monospace`;c.textBaseline='middle';c.lineWidth=1;
   /* grid */
   c.strokeStyle=C.line;c.fillStyle=C.muted;c.textAlign='right';
-  for(const v of niceTicks(lo,hi,PH<140?3:5)){const yy=Math.round(y(v))+.5;c.beginPath();c.moveTo(PAD.l,yy);c.lineTo(PW-PAD.r,yy);c.stroke();c.fillText(fmt(v),PAD.l-6,yy)}
+  for(const v of niceTicks(lo,hi,PH<140?3:5)){const yy=Math.round(y(v))+.5;c.beginPath();c.moveTo(PAD.l,yy);c.lineTo(PW-PAD.r,yy);c.stroke();c.fillText(fmt(v),PAD.l-6,yy);if(DEBUG&&PAD.l-6-c.measureText(fmt(v)).width<0)DBG.clip.push('y '+fmt(v))}
   c.textAlign='center';c.textBaseline='top';
   const xs=[1,2,5,10,20].find(s=>(PW-PAD.l-PAD.r)*s*1000/P.L>=40)||20;
-  for(let k=0;k*xs*1000<=P.L;k++){const xx=x(k*xs*1000);c.fillText(k?fmt(k*xs,0):'0 km',Math.min(PW-12,Math.max(PAD.l+8,xx)),PH-PAD.b+5)}
+  for(let k=0;k*xs*1000<=P.L;k++){const xx=x(k*xs*1000),xl=Math.min(PW-12,Math.max(PAD.l+8,xx)),xt=k?fmt(k*xs,0):'0 km';c.fillText(xt,xl,PH-PAD.b+5);if(DEBUG&&(xl+c.measureText(xt).width/2>PW||xl-c.measureText(xt).width/2<0))DBG.clip.push('x '+xt)}
   const kpx=x(1000)-x(0);
   if(S.kmSel!=null){const a=x(S.kmSel*1000),b2=x(Math.min(P.L,(S.kmSel+1)*1000));c.fillStyle=C.ink;c.globalAlpha=.12;c.fillRect(a,PAD.t,b2-a,PH-PAD.t-PAD.b);c.globalAlpha=1}
   if(kpx>=8){
@@ -913,13 +916,20 @@ function paintProfileBase(c,t){
       const [xx,yy]=dots[i],w=c.measureText(m.p.name).width,h=14;
       /* try above the dot, higher above, beside it, then below; keep the first spot that overlaps nothing */
       const cands=[[xx-w/2,yy-14],[xx-w/2,yy-28],[xx+8,yy-4],[xx-w-8,yy-4],[xx+8,yy+14],[xx-w-8,yy+14],[xx-w/2,yy+16],[xx-w/2,yy+30]];
-      for(const [lx0,ly] of cands){
-        const lx=Math.max(PAD.l+2,Math.min(PW-PAD.r-w-2,lx0)),r=[lx-2,ly-h/2,lx+w+2,ly+h/2];
-        if(r[1]<top-2||r[3]>bot)continue;
-        if(placed.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]))continue;
-        if(dots.some(([ox,oy],j)=>j!==i&&ox>r[0]-4&&ox<r[2]+4&&oy>r[1]-4&&oy<r[3]+4))continue;
-        placed.push(r);c.lineWidth=3.5;c.strokeStyle=C.panel;c.fillStyle=C.ink;c.strokeText(m.p.name,lx,ly);c.fillText(m.p.name,lx,ly);break;
+      let okp=false;
+      const more=[[xx-w/2,yy-42],[xx-w/2,yy+44],[xx+8,yy-24],[xx-w-8,yy-24],[xx+8,yy+30],[xx-w-8,yy+30],[xx-w/2,yy-56],[xx-w/2,yy+58]];
+      /* pass 1: clear of other dots; pass 2 (crowded profiles on narrow screens): may sit over a neighbouring dot, but never over another label */
+      for(const strict of [true,false]){
+        for(const [lx0,ly] of strict?cands:cands.concat(more)){
+          const lx=Math.max(PAD.l+2,Math.min(PW-PAD.r-w-2,lx0)),r=[lx-2,ly-h/2,lx+w+2,ly+h/2];
+          if(r[1]<top-2||r[3]>bot)continue;
+          if(placed.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1]))continue;
+          if(strict&&dots.some(([ox,oy],j)=>j!==i&&ox>r[0]-4&&ox<r[2]+4&&oy>r[1]-4&&oy<r[3]+4))continue;
+          placed.push(r);okp=true;c.lineWidth=3.5;c.strokeStyle=C.panel;c.fillStyle=C.ink;c.strokeText(m.p.name,lx,ly);c.fillText(m.p.name,lx,ly);break;
+        }
+        if(okp)break;
       }
+      if(DEBUG)DBG.prof.push({id:t.id,name:m.p.name,ok:okp});
     });
     c.textAlign='center';c.textBaseline='alphabetic';
   }
@@ -1177,7 +1187,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217v';
+const DATA_V='20261217w';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 function loadBasemap(n){
   fetch('basemap.json?v='+DATA_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(bm=>{Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}});draw()})
