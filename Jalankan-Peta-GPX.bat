@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Peta GPX Abah Donny
+title GPX Trail Run Sentul
 set "PORT=8765"
 set "URL=http://localhost:%PORT%/"
 set "DIR=%~dp0docs"
@@ -22,7 +22,7 @@ rem Jalankan server hanya jika port belum dipakai
 netstat -ano | findstr /r /c:":%PORT% .*LISTENING" >nul
 if errorlevel 1 (
   echo Menjalankan server lokal di %URL%
-  start "Server Peta GPX (tutup jendela ini untuk berhenti)" /min cmd /c python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
+  start "Server GPX Trail Run Sentul (tutup jendela ini untuk berhenti)" /min cmd /c python -m http.server %PORT% --bind 127.0.0.1 --directory "%DIR%"
 ) else (
   echo Port %PORT% sudah aktif, memakai server yang ada.
 )
@@ -41,6 +41,6 @@ if exist "%CHROME%" (
   start "" "%URL%"
 )
 echo Peta dibuka di %URL%
-echo Untuk berhenti, tutup jendela "Server Peta GPX" di taskbar.
+echo Untuk berhenti, tutup jendela "Server GPX Trail Run Sentul" di taskbar.
 timeout /t 4 >nul
 endlocal

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Peta GPX Abah Donny</title>
-<meta name="claude:search" content="Peta interaktif jalur trail run di perbukitan Sentul, Bogor. Menampilkan 40 jalur (dua GPX dari Abah Donny, jaringan jalur Sentul Ultra, rekaman Komoot, Wikiloc dan Gaia, course UI Trail Race 2025 dan DigiTrail Camp 2026) di atas peta topografi. Klik rute untuk melihat profil elevasi, penanda tiap 1 km, dan rincian per km di kanvas bergaya peta topografi, dengan profil elevasi yang terhubung ke peta dan sembilan titik penting. Mirip peta rute AllTrails atau Wikiloc, tanpa peta dasar online.">
+<title>GPX Trail Run Sentul</title>
+<meta name="claude:search" content="Peta interaktif jalur trail run di perbukitan Sentul, Bogor. Menampilkan puluhan jalur GPX trail run di Sentul (jaringan dan rute latihan Sentul Ultra, course event seperti SGP100, UI Trail Race, Lintas Sentul dan Sentul Pandemic Ultra, rekaman komunitas) di atas peta topografi. Klik rute untuk melihat profil elevasi, penanda tiap 1 km, rincian per km, dan unduh GPX di kanvas bergaya peta topografi, dengan profil elevasi yang terhubung ke peta dan sembilan titik penting. Mirip peta rute AllTrails atau Wikiloc, tanpa peta dasar online.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -141,8 +141,38 @@ button{cursor:pointer}
 .hint{height:150px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:0 16px}
 
 .fab{display:none}
+.grab{display:none}
+.viabar{display:flex;flex-wrap:wrap;gap:6px}
+.viabar .chip{border-color:var(--ink)}
+.ser{margin:0 0 2px}
+.ser>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 8px;min-height:40px;border-radius:8px;font-weight:600;font-size:13px}
+.ser>summary::-webkit-details-marker{display:none}
+.ser>summary::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none;margin:0 3px 0 2px}
+.ser[open]>summary::before{transform:rotate(45deg)}
+.ser>summary:hover{background:var(--bg)}
+.ser>summary small{margin-left:auto;color:var(--muted);font:500 11px var(--font-mono)}
+.chip.sm{min-height:34px}
 @media (max-width:820px){
   body{overflow:hidden}
+  .ibtn{width:44px;height:44px}
+  .tog,.btn{min-height:44px}
+  .chip{min-height:40px;font-size:13.5px}
+  .row{min-height:56px}
+  .row .nm{font-size:14.5px}
+  .row .st{font-size:12px}
+  .ctl.tl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .ctl.tl::-webkit-scrollbar{display:none}
+  .tog{flex:none}
+  .grab{display:flex;justify-content:center;align-items:center;width:100%;height:28px;margin:-8px 0 2px;background:none;border:0;padding:0}
+  .grab span{width:44px;height:5px;border-radius:3px;background:var(--line)}
+  .prof.peek #prof,.prof.peek .splits,.prof.peek #hintbox{display:none}
+  .prof.peek .acts #bFit{display:none}
+  .tw{max-height:150px}
+  .tw th,.tw td{padding:9px 12px;font-size:13px}
+  .splits summary{min-height:44px}
+  .pop{width:calc(100% - 24px)}
+  .pop .pr button{min-height:40px}
+  .pop .x{width:44px;height:44px;top:2px;right:2px}
   .app{grid-template-columns:1fr}
   .side{position:fixed;left:0;right:0;bottom:0;top:12%;z-index:20;border-right:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.25);transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
   .side.open{transform:none;visibility:visible;transition:transform .25s ease,visibility 0s}
@@ -166,10 +196,11 @@ button{cursor:pointer}
   <aside class="side" id="side" aria-label="Daftar rute">
     <div class="side-head">
       <button class="ibtn only-m close" id="closeList" type="button" aria-label="Tutup daftar rute">×</button>
-      <h1>Trail Abah Donny dan sekitarnya, Sentul</h1>
+      <h1>GPX Trail Run Sentul</h1>
       <p id="sub">Memuat data…</p>
       <input id="q" class="search" type="search" placeholder="Cari rute, mis. Paniisan" aria-label="Cari rute" autocomplete="off">
       <div class="chips" id="gchips"></div>
+      <div class="viabar" id="viabar" hidden></div>
       <div class="sortrow"><span id="count"></span><label>Urutkan <select id="sort"><option value="def">Kelompok</option><option value="dist">Terjauh</option><option value="gain">Tanjakan terbanyak</option></select></label></div>
     </div>
     <div class="list" id="list"></div>
@@ -182,7 +213,6 @@ button{cursor:pointer}
       <div class="ctl tl">
         <button class="tog fab" id="openList" type="button"><span aria-hidden="true">☰</span> Rute</button>
         <button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span>Peta dasar</button>
-        <button class="tog" id="tRelief" type="button" aria-pressed="false"><span class="sw"></span>Relief GPX</button>
         <button class="tog" id="tPoi" type="button" aria-pressed="true"><span class="sw"></span>Titik penting</button>
       </div>
       <div class="ctl tr">
@@ -198,7 +228,8 @@ button{cursor:pointer}
       <div class="tip" id="tip" hidden></div>
       <div class="pop" id="pop" hidden></div>
     </section>
-    <section class="prof" aria-label="Profil elevasi">
+    <section class="prof" id="profsec" aria-label="Profil elevasi">
+      <button class="grab" id="grab" type="button" aria-expanded="true" aria-label="Ciutkan atau perluas detail rute"><span></span></button>
       <div id="detail"></div>
       <canvas id="prof" aria-label="Profil elevasi rute terpilih. Gerakkan pointer di atasnya untuk melihat posisi di peta."></canvas>
     </section>
@@ -214,9 +245,9 @@ const K=111320, LAT0=-6.60, LON0=106.92, KX=K*Math.cos(LAT0*Math.PI/180);
 const X=lon=>(lon-LON0)*KX, Y=lat=>-(lat-LAT0)*K;
 const GROUPS=[
   {id:'abah',     label:'Dari Abah Donny',                         short:'Abah Donny',   cv:'--abah'},
-  {id:'komunitas',label:'Rekaman komunitas (Komoot, Wikiloc, Gaia)',      short:'Komunitas',    cv:'--kom'},
-  {id:'event',    label:'Course event (UI Trail Race, DigiTrail)', short:'Course event', cv:'--ui'},
-  {id:'sentul',   label:'Jaringan Sentul Ultra',                   short:'Sentul Ultra', cv:'--sentul'}
+  {id:'event',    label:'Event dan course resmi',                  short:'Event',        cv:'--ui'},
+  {id:'sentul',   label:'Latihan dan jaringan Sentul Ultra',       short:'Sentul Ultra', cv:'--sentul'},
+  {id:'komunitas',label:'Rekaman komunitas',                       short:'Komunitas',    cv:'--kom'}
 ];
 const GBY=Object.fromEntries(GROUPS.map(g=>[g.id,g]));
 const POIS=[
@@ -228,16 +259,19 @@ const POIS=[
   {id:'cisadon',name:'Desa Cisadon',type:'village',kind:'Permukiman',lat:-6.629035,lon:106.951863,acc:'Akurat',src:'OpenStreetMap, permukiman Cisadon',note:'Warung dan mushola Cisadon ada di titik yang sama.'},
   {id:'garuda',name:'Garuda Farm',type:'farm',kind:'Wisata edukasi',lat:-6.627894,lon:106.911519,acc:'Akurat',src:'Google Maps',note:'Parkir Cisadon Trail ada sekitar 100 m ke arah barat (OpenStreetMap).'},
   {id:'cibingbin',name:'Curug Cibingbin',type:'falls',kind:'Air terjun',lat:-6.608793,lon:106.918082,acc:'Akurat',src:'Google Maps',note:'Ujung GPX "Cibingbin" ada sekitar 650 m ke barat, di 451 m.'},
-  {id:'nirwana',name:'Sentul Nirwana',type:'area',kind:'Kawasan permukiman',lat:-6.58023,lon:106.89192,acc:'Perkiraan',src:'Google Maps, pusat hasil pencarian',note:'Kawasan luas. Titik ini hanya penanda umum.'}
+  {id:'nirwana',name:'Sentul Nirwana',type:'area',kind:'Kawasan permukiman',lat:-6.58023,lon:106.89192,acc:'Perkiraan',src:'Google Maps, pusat hasil pencarian',note:'Kawasan luas. Titik ini hanya penanda umum.'},
+  {id:'rawagede',name:'Situ Rawa Gede',type:'falls',kind:'Danau (Check Point 1 SPU)',lat:-6.628013,lon:106.992139,acc:'Akurat',src:'OpenStreetMap, titik danau. Cocok dengan ujung segmen 1 SPU.',note:'Ujung timur rute Cisadon. Jalur ke sini banyak menyeberangi sungai, hindari setelah hujan.'}
 ];
 const fmt=(n,d=0)=>n.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 const km=m=>fmt(m/1000,m<10000?2:1)+' km';
 const $=id=>document.getElementById(id);
 
 /* ---------- state ---------- */
-const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,
+const S={tracks:[],by:{},sel:null,vis:{abah:true,sentul:true,event:true,komunitas:true},relief:false,base:true,kmSel:null,poi:true,via:null,viaSet:null,sheet:'half',openSer:new Set(['Abah Donny (Sentul Ultra)']),
   view:{cx:0,cy:0,ppm:0.15},w:0,h:0,dpr:1,hover:null,hoverPoi:null,cursorD:null,popup:null,q:'',sort:'def'};
 let C={},reliefCv=null,reliefData=null,raf=0,fitBox=null;const BASE={};
+const isVis=t=>S.vis[t.group]&&(!S.viaSet||S.viaSet.has(t.id));
+const mobile=()=>matchMedia('(max-width:820px)').matches;
 
 /* ---------- warna dari token ---------- */
 function readColors(){
@@ -344,15 +378,15 @@ function render(){
   for(let la=Math.ceil(lat0/stepD)*stepD;la<lat1;la+=stepD){const y=sy(Y(la));if(y>20&&y<H-20)c.fillText(fmt(-la,dec)+'°S',4,y-3)}
   c.lineJoin='round';c.lineCap='round';
   const sel=S.tracks.find(t=>t.id===S.sel);
-  const vis=S.tracks.filter(t=>S.vis[t.group]&&inView(t));
+  const vis=S.tracks.filter(t=>isVis(t)&&inView(t));
   /* jalur tak terpilih */
   for(const t of vis){
     if(t===sel)continue;
-    const dim=sel?0.26:0.9,hov=S.hover===t;
-    stroke(t,hov?4:(sel?1.8:2.4),gcol(t.group),hov?1:dim,hov||(S.base&&!sel)?C.panel:null);
+    const dim=sel?(S.base?0.55:0.3):0.92,hov=S.hover===t;
+    stroke(t,hov?4:(sel?2:2.6),gcol(t.group),hov?1:dim,hov||S.base?C.panel:null);
   }
   /* jalur terpilih */
-  if(sel&&S.vis[sel.group]){
+  if(sel&&isVis(sel)){
     stroke(sel,12,C.panel,0.95);
     if(!sel.prof)buildProfile(sel);
     const P=sel.prof;
@@ -372,7 +406,7 @@ function render(){
     const n=sel.pts.length-1;
     cap(sel.mx[0],sel.my[0],'M',C.ink,C.panel);cap(sel.mx[n],sel.my[n],'F',C.panel,C.ink);
     const fx=sx(sel.mx[n]),fy=sy(sel.my[n]),tx=fmt(sel.dist/1000,2)+' km';
-    c.font='700 13px "IBM Plex Mono",monospace';c.lineWidth=4;c.strokeStyle=C.panel;c.fillStyle=C.ink;c.strokeText(tx,fx+14,fy-12);c.fillText(tx,fx+14,fy-12);
+    c.font='700 13px "IBM Plex Mono",monospace';c.lineWidth=4;c.strokeStyle=C.panel;c.fillStyle=C.ink;const twd=c.measureText(tx).width,lx=fx+14+twd>S.w-6?fx-14-twd:fx+14;c.strokeText(tx,lx,fy-12);c.fillText(tx,lx,fy-12);
   }
   /* kursor profil */
   if(sel&&S.cursorD!=null){
@@ -396,8 +430,9 @@ function baseImg(z){
 }
 function drawBase(){
   const c=ctx;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  for(const z of [15,16]){
-    const b=BASE[z];if(!b)continue;if(z===16&&S.view.ppm<0.3)continue;
+  const MIN={13:0,14:0.07,15:0.15,16:0.3};
+  for(const z of [13,14,15,16]){
+    const b=BASE[z];if(!b)continue;if(S.view.ppm<MIN[z])continue;
     const im=baseImg(z);if(!im)continue;
     const x0=sx(X(b.lon0)),x1=sx(X(b.lon1)),y0=sy(Y(b.lat1)),y1=sy(Y(b.lat0));
     if(x1<0||x0>S.w||y1<0||y0>S.h)continue;
@@ -405,7 +440,7 @@ function drawBase(){
   }
 }
 function kmMarkers(t){
-  const c=ctx,L=t.d[t.d.length-1],pxm=S.view.ppm*1000,step=[1,2,5,10,20].find(s=>s*pxm>=32)||20;
+  const c=ctx,L=t.d[t.d.length-1],pxm=S.view.ppm*1000,step=[1,2,5,10,20].find(s=>s*pxm>=32&&L/(s*1000)<=30)||20;
   c.font='700 10px "IBM Plex Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';
   for(let k=step;k*1000<L-120;k+=step){
     const [x,y]=posAt(t,k*1000),px=sx(x),py=sy(y);if(px<-10||py<-10||px>S.w+10||py>S.h+10)continue;
@@ -503,17 +538,17 @@ function setView(v,animate){
 }
 function boundsAll(){
   let b=[1e9,1e9,-1e9,-1e9];
-  for(const t of S.tracks)if(S.vis[t.group]){b=[Math.min(b[0],t.box[0]),Math.min(b[1],t.box[1]),Math.max(b[2],t.box[2]),Math.max(b[3],t.box[3])]}
+  for(const t of S.tracks)if(isVis(t)&&(!t.far||S.viaSet)){b=[Math.min(b[0],t.box[0]),Math.min(b[1],t.box[1]),Math.max(b[2],t.box[2]),Math.max(b[3],t.box[3])]}
   if(S.poi)for(const p of POIS){const x=X(p.lon),y=Y(p.lat);b=[Math.min(b[0],x),Math.min(b[1],y),Math.max(b[2],x),Math.max(b[3],y)]}
   return b[0]>b[2]?[-3000,-3000,3000,3000]:b;
 }
 function fit(b,pad=60,animate=true){
   const w=Math.max(100,b[2]-b[0]),h=Math.max(100,b[3]-b[1]);
   const ppm=Math.min((S.w-pad*2)/w,(S.h-pad*2)/h);
-  setView({cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,ppm:Math.max(0.03,Math.min(1.8,ppm))},animate);
+  setView({cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,ppm:Math.max(0.012,Math.min(1.8,ppm))},animate);
 }
 function zoomAt(f,px,py){
-  const v=S.view,np=Math.max(0.03,Math.min(1.8,v.ppm*f));if(np===v.ppm)return;
+  const v=S.view,np=Math.max(0.012,Math.min(1.8,v.ppm*f));if(np===v.ppm)return;
   const mx=wx(px),my=wy(py);S.userMoved=true;
   setView({ppm:np,cx:mx-(px-S.w/2)/np,cy:my-(py-S.h/2)/np},false);
 }
@@ -522,7 +557,7 @@ function zoomAt(f,px,py){
 function hitTrack(px,py,tol=9){
   let best=null,bd=tol*tol;
   for(const t of S.tracks){
-    if(!S.vis[t.group]||!inView(t))continue;
+    if(!isVis(t)||!inView(t))continue;
     for(let i=1;i<t.mx.length;i++){
       const ax=sx(t.mx[i-1]),ay=sy(t.my[i-1]),bx=sx(t.mx[i]),by=sy(t.my[i]),dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;
       let u=L?((px-ax)*dx+(py-ay)*dy)/L:0;u=Math.max(0,Math.min(1,u));
@@ -614,7 +649,7 @@ function openPop(p){
   <dt>Elevasi</dt><dd class="mono">${ele!=null?'± '+fmt(ele)+' m (dari GPX)':'tidak ada GPX di dekat sini'}</dd>
   <dt>Ketepatan</dt><dd><span class="acc ${p.acc==='Akurat'?'':'est'}">${p.acc}</span></dd>
   <dt>Sumber</dt><dd></dd></dl><div class="note"></div>
-  ${near.length?`<div class="h">Rute yang lewat dalam 130 m (${near.length})</div><div class="pr">${shown.map(n=>`<button type="button" data-r="${n.t.id}">${esc(n.t.name)}</button>`).join('')}${near.length>8?`<span class="h">+${near.length-8} lagi</span>`:''}</div>`:'<div class="h">Belum ada jalur GPX yang melewati titik ini.</div>'}`;
+  ${near.length?`<div class="h">${near.length} rute lewat dalam 130 m</div><div class="pr"><button type="button" data-via="1" style="background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:600">Tampilkan hanya rute ini (${near.length})</button>${shown.slice(0,4).map(n=>`<button type="button" data-r="${n.t.id}">${esc(n.t.name)}</button>`).join('')}</div>`:'<div class="h">Belum ada jalur GPX yang melewati titik ini.</div>'}`;
   pop.querySelector('h3').textContent=p.name;pop.querySelector('.kind').textContent=p.kind;
   pop.querySelectorAll('dd')[3].textContent=p.src;pop.querySelector('.note').textContent=p.note;pop.querySelector('.note').style.cssText='font-size:12.5px';
   pop.hidden=false;
@@ -623,7 +658,20 @@ function openPop(p){
   pop.style.left=left+'px';pop.style.top=top+'px';
   pop.querySelector('.x').onclick=closePop;
   pop.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{select(b.dataset.r,true)});
+  const vb=pop.querySelector('[data-via]');if(vb)vb.onclick=()=>{setVia(p,near.map(n=>n.t.id));closePop()};
   draw();
+}
+function setVia(p,ids){
+  S.via=p;S.viaSet=new Set(ids);
+  const sel=S.by[S.sel];if(sel&&!S.viaSet.has(sel.id)){S.sel=null;S.kmSel=null}
+  renderVia();renderList();renderDetail();renderLegend();S.userMoved=true;fit(boundsAll(),70);draw();
+}
+function clearVia(){S.via=null;S.viaSet=null;renderVia();renderList();renderDetail();renderLegend();draw()}
+function renderVia(){
+  const v=$('viabar');
+  if(!S.via){v.hidden=true;v.innerHTML='';return}
+  v.hidden=false;v.innerHTML=`<button class="chip sm" type="button" id="viaX" aria-label="Hapus filter titik">Lewat ${esc(S.via.name)} · ${S.viaSet.size} rute <span aria-hidden="true">✕</span></button>`;
+  $('viaX').onclick=clearVia;
 }
 function closePop(){if(S.popup){S.popup=null;pop.hidden=true;draw()}}
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -643,7 +691,7 @@ function drawProfile(){
   if(!t||!PW){return}
   if(!t.prof)buildProfile(t);
   const c=pctx,{P,lo,hi,x,y}=pgeom(t);c.clearRect(0,0,PW,PH);
-  c.font='500 10.5px "IBM Plex Mono",monospace';c.textBaseline='middle';c.lineWidth=1;
+  const fs=PW<520?12:10.5;c.font=`500 ${fs}px "IBM Plex Mono",monospace`;c.textBaseline='middle';c.lineWidth=1;
   /* grid */
   c.strokeStyle=C.line;c.fillStyle=C.muted;c.textAlign='right';
   for(const v of niceTicks(lo,hi,PH<140?3:5)){const yy=Math.round(y(v))+.5;c.beginPath();c.moveTo(PAD.l,yy);c.lineTo(PW-PAD.r,yy);c.stroke();c.fillText(fmt(v),PAD.l-6,yy)}
@@ -778,17 +826,29 @@ function renderChips(){
   $('gchips').innerHTML=GROUPS.map(g=>`<button class="chip" type="button" data-g="${g.id}" aria-pressed="${S.vis[g.id]}"><i style="background:${gcol(g.id)}"></i>${g.short}<small>${S.tracks.filter(t=>t.group===g.id).length}</small></button>`).join('');
   $('gchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=b.dataset.g;S.vis[g]=!S.vis[g];if(!S.vis[g]&&S.tracks.find(t=>t.id===S.sel)?.group===g)select(null);renderChips();renderList();draw()});
 }
+function rowHtml(t){
+  return `<button class="row" type="button" data-id="${t.id}" style="--c:${gcol(t.group)}" aria-current="${t.id===S.sel}"><span class="dot"></span><span><span class="nm">${esc(t.name)}</span><span class="st mono">${km(t.dist)} · +${fmt(t.gain)} m${t.far?' · di luar Sentul':''}</span></span><svg viewBox="0 0 64 22" aria-hidden="true"><path d="${t.spark}" fill="none" stroke="${gcol(t.group)}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button>`;
+}
 function renderList(){
   const q=S.q.trim().toLowerCase();let n=0,html='';
+  const match=t=>(!q||(t.name+' '+(t.series||'')+' '+t.by).toLowerCase().includes(q))&&(!S.viaSet||S.viaSet.has(t.id));
+  const sorter=a=>S.sort==='dist'?a.slice().sort((x,y)=>y.dist-x.dist):S.sort==='gain'?a.slice().sort((x,y)=>y.gain-x.gain):a;
   for(const g of GROUPS){
     if(!S.vis[g.id])continue;
-    let ts=S.tracks.filter(t=>t.group===g.id&&(!q||t.name.toLowerCase().includes(q)));
-    if(S.sort==='dist')ts=ts.slice().sort((a,b)=>b.dist-a.dist);else if(S.sort==='gain')ts=ts.slice().sort((a,b)=>b.gain-a.gain);
+    const ts=S.tracks.filter(t=>t.group===g.id&&match(t));
     if(!ts.length)continue;n+=ts.length;
-    html+=`<div class="grp">${g.label}</div>`+ts.map(t=>`<button class="row" type="button" data-id="${t.id}" style="--c:${gcol(t.group)}" aria-current="${t.id===S.sel}"><span class="dot"></span><span><span class="nm">${esc(t.name)}</span><span class="st mono">${t.group==='komunitas'||t.id==='digitrail-14k'?esc(t.by)+' · ':''}${km(t.dist)} · +${fmt(t.gain)} m</span></span><svg viewBox="0 0 64 22" aria-hidden="true"><path d="${t.spark}" fill="none" stroke="${gcol(t.group)}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg></button>`).join('');
+    html+=`<div class="grp">${g.label} <small>${ts.length}</small></div>`;
+    const sers=[...new Set(ts.map(t=>t.series||g.label))];
+    if(sers.length===1&&g.id==='abah'){html+=sorter(ts).map(rowHtml).join('');continue}
+    for(const s of sers){
+      const st=sorter(ts.filter(t=>(t.series||g.label)===s));
+      const open=q||S.viaSet||S.openSer.has(s)||st.some(t=>t.id===S.sel);
+      html+=`<details class="ser" data-s="${esc(s)}"${open?' open':''}><summary>${esc(s)}<small>${st.length}</small></summary>${st.map(rowHtml).join('')}</details>`;
+    }
   }
   $('list').innerHTML=html||'<div class="empty">Tidak ada rute yang cocok.</div>';
   $('count').textContent=n+' dari '+S.tracks.length+' rute';
+  $('list').querySelectorAll('.ser').forEach(d=>d.addEventListener('toggle',()=>{const s=d.dataset.s;if(d.open)S.openSer.add(s);else S.openSer.delete(s)}));
   $('list').querySelectorAll('.row').forEach(b=>b.onclick=()=>{select(b.dataset.id,true);$('side').classList.remove('open')});
 }
 
@@ -797,6 +857,8 @@ function select(id,doFit){
   if(id&&!S.by[id])id=null;
   S.sel=id;S.cursorD=null;S.kmSel=null;
   if(id&&!S.vis[S.by[id].group]){S.vis[S.by[id].group]=true;renderChips()}
+  if(id&&S.viaSet&&!S.viaSet.has(id)){S.via=null;S.viaSet=null;renderVia()}
+  if(id&&mobile())setSheet('half');
   const t=id?S.by[id]:null;
   if(t&&!t.prof)buildProfile(t);
   renderDetail();renderLegend();renderList();draw();
@@ -810,7 +872,12 @@ function select(id,doFit){
 $('zin').onclick=()=>zoomAt(1.5,S.w/2,S.h/2);$('zout').onclick=()=>zoomAt(1/1.5,S.w/2,S.h/2);
 $('zall').onclick=()=>{S.userMoved=false;fit(boundsAll(),60)};
 function bindToggle(id,key){const b=$(id);b.onclick=()=>{S[key]=!S[key];b.setAttribute('aria-pressed',S[key]);if(key==='poi')closePop();$('attr').hidden=!S.base;renderLegend();draw()}}
-bindToggle('tBase','base');bindToggle('tRelief','relief');bindToggle('tPoi','poi');
+bindToggle('tBase','base');bindToggle('tPoi','poi');
+function setSheet(s){
+  S.sheet=s;const sec=$('profsec');sec.classList.toggle('peek',s==='peek');$('grab').setAttribute('aria-expanded',String(s!=='peek'));
+  requestAnimationFrame(()=>{sizeProfile();drawProfile()});
+}
+$('grab').onclick=()=>setSheet(S.sheet==='peek'?'half':'peek');
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
 $('openList').onclick=()=>{$('side').classList.add('open');$('closeList').focus()};
@@ -830,19 +897,21 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- mulai ---------- */
 readColors();
-Promise.all([fetch('tracks.json').then(r=>r.json()),fetch('relief.json').then(r=>r.json()),fetch('basemap.json').then(r=>r.json()).catch(()=>({}))]).then(([tracks,rel,bm])=>{
-  Object.entries(bm).forEach(([z,b])=>{const img=new Image();img.onload=()=>draw();img.src=b.file;BASE[z]={...b,img}});
+const DATA_V='20261217a';
+Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
+  Object.entries(bm).forEach(([z,b])=>{const img=new Image();img.onload=()=>draw();img.src=b.file+'?v='+DATA_V;BASE[z]={...b,img}});
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
-  const E=new Uint16Array(b64(rel.e).buffer),A=b64(rel.a);reliefData={...rel,E,A};buildRelief();
   $('sub').textContent=`${tracks.length} jalur · ${POIS.length} titik penting · Babakan Madang, Bogor`;
   const b=boundsAll();fitBox={b,pad:50};
   resize();fit(b,50,false);
   if(S.h<560||S.w<760)$('legend').open=false;
   renderChips();
-  const h=location.hash.slice(1);select(S.by[h]?h:'abahdonny-paniisan');
+  const h=location.hash.slice(1),id0=S.by[h]?h:'abahdonny-paniisan';select(id0);
+  if(mobile())setSheet('peek');
+  fitBox={b:S.by[id0].box,pad:60};S.userMoved=false;fit(fitBox.b,60,false);
   sizeProfile();drawProfile();
 }).catch(err=>{
-  $('sub').textContent='Data jalur tidak bisa dimuat.';$('list').innerHTML='<div class="empty">Muat ulang halaman. Jika masih gagal, file tracks.json atau relief.json tidak ditemukan.</div>';console.error(err);
+  $('sub').textContent='Data jalur tidak bisa dimuat.';$('list').innerHTML='<div class="empty">Muat ulang halaman. Jika masih gagal, file tracks.json tidak ditemukan.</div>';console.error(err);
 });
 })();
 </script>
