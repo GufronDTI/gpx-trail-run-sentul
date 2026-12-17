@@ -419,7 +419,9 @@ function render(){
   scaleBar();
 }
 function baseImg(z){
-  const b=BASE[z];if(!b||!b.img.complete||!b.img.naturalWidth)return null;
+  const b=BASE[z];if(!b)return null;
+  if(!b.img){b.img=new Image();b.img.onload=()=>draw();b.img.src=b.file+'?v='+DATA_V}
+  if(!b.img.complete||!b.img.naturalWidth)return null;
   if(!C.dark)return b.img;
   if(!b.dark){
     const cv2=document.createElement('canvas');cv2.width=b.img.naturalWidth;cv2.height=b.img.naturalHeight;const x=cv2.getContext('2d');
@@ -899,7 +901,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 readColors();
 const DATA_V='20261217a';
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
-  Object.entries(bm).forEach(([z,b])=>{const img=new Image();img.onload=()=>draw();img.src=b.file+'?v='+DATA_V;BASE[z]={...b,img}});
+  Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* gambar dimuat saat zoom membutuhkannya */
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
   $('sub').textContent=`${tracks.length} jalur · ${POIS.length} titik penting · Babakan Madang, Bogor`;
   const b=boundsAll();fitBox={b,pad:50};
