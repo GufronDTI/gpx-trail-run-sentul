@@ -1,6 +1,6 @@
 # GPX Trail Run Sentul
 
-A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 86 GPX tracks on a topographic map, with elevation profiles, 1 km markers, per-km splits and a GPX download for each route.
+A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 87 GPX tracks on a topographic map, with elevation profiles, 1 km markers, per-km splits and a GPX download for each route.
 
 Live site: https://gufrondti.github.io/gpx-trail-run-sentul/
 
