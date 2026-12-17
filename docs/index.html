@@ -10,8 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217q" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217q" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261217s" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261217s" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -195,6 +195,10 @@ button{cursor:pointer}
 .hint{height:150px;display:grid;place-items:center;color:var(--muted);text-align:center;padding:0 16px}
 
 .fab{display:none}
+.sum{display:none}
+.btn .ic{display:none}
+.lyr{display:contents}
+.fab .pl{white-space:nowrap}
 .grab{display:none}
 .viabar{display:flex;flex-wrap:wrap;gap:6px}
 .viabar .chip{border-color:var(--ink)}
@@ -248,6 +252,70 @@ button{cursor:pointer}
   .stats dd{font-size:13.5px}
   .prof{padding:8px 12px 6px}
 }
+/* ---- mobile layout: full-screen map, compact floating controls, bottom sheet with 3 detents ---- */
+@media (max-width:820px){
+  .main{display:block;position:fixed;inset:0}
+  .mapwrap{position:absolute;inset:0}
+  .ctl.tl{flex-wrap:nowrap;overflow:visible;top:max(10px,env(safe-area-inset-top));left:10px;right:68px;max-width:none;padding:0;gap:8px}
+  .fab{display:flex;flex:1 1 auto;min-width:0;max-width:340px;min-height:48px;padding:0 16px;gap:12px;border-radius:24px;box-shadow:0 2px 10px rgb(0 0 0/.22);font-size:15px;color:var(--muted);justify-content:flex-start}
+  .fab span[aria-hidden]{color:var(--ink);font-size:18px}
+  .ctl.tr{top:max(10px,env(safe-area-inset-top));right:10px;gap:8px}
+  .ibtn{width:48px;height:48px;border-radius:12px;box-shadow:0 2px 8px rgb(0 0 0/.2)}
+  .ibtn svg{width:22px;height:22px}
+  .lyr{display:none;position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 4px);right:66px;z-index:8;flex-direction:column;gap:8px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgb(0 0 0/.28)}
+  .lyr.open{display:flex}
+  .lyr .tog{min-height:48px;width:100%;justify-content:flex-start;box-shadow:none;font-size:14px;padding:0 14px}
+  .legend{left:10px;bottom:calc(var(--sh,0px) + 10px)}
+  .attr{bottom:calc(var(--sh,0px) + 6px)}
+  .toast{bottom:calc(var(--sh,0px) + 14px)}
+  .tip1{top:70px}
+  /* bottom sheet */
+  .prof{position:fixed;left:0;right:0;bottom:0;z-index:10;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -6px 24px rgb(0 0 0/.22);padding:0 14px max(10px,env(safe-area-inset-bottom));max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .prof.half{max-height:60vh;max-height:60dvh}
+  .grab{position:sticky;top:0;z-index:2;background:var(--panel);height:30px;margin:0 -14px;width:calc(100% + 28px)}
+  .grab span{width:40px;height:5px}
+  .detail{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;margin:0 0 8px}
+  .detail .t{grid-column:1;min-width:0}
+  .detail h2{margin:2px 0 0;font-size:19px;line-height:1.15}
+  .detail .badge{font-size:10.5px}
+  .detail .sum{display:block;margin:3px 0 0;color:var(--muted);font:500 13px/1.3 var(--font-mono)}
+  .detail .stats{display:none;grid-column:1/-1;grid-template-columns:repeat(4,1fr);gap:10px 8px}
+  .detail .stats div:first-child{grid-column:1/-1;flex-direction:row;align-items:baseline;gap:10px}
+  .detail .stats div:first-child dd{font-size:26px}
+  .detail .stats dd{font-size:15px}
+  .detail .acts{grid-column:1/-1;display:grid;grid-template-columns:1fr repeat(4,48px);gap:8px}
+  .detail .acts .btn{min-height:48px;justify-content:center;padding:0;border-radius:12px}
+  .detail .acts .btn.primary{grid-column:1;padding:0 10px;gap:6px;font-size:15px;white-space:nowrap}
+  .detail .acts .btn .lb{display:none}
+  .detail .acts .btn .ic{display:block}
+  .detail .acts .btn.primary .lb{display:inline}
+  .detail .acts .btn.primary .da{display:none}
+  .prof.peek .detail .acts .btn.primary .gp{display:none}
+  .detail .acts .btn.primary .ic{display:block}
+  /* peek: title + one-line stats + download, nothing else */
+  .prof.peek .detail{grid-template-columns:1fr auto}
+  .prof.peek .detail .acts{grid-column:2;grid-row:1;display:block}
+  .prof.peek .detail .acts .btn:not(.primary){display:none}
+  .prof.peek .detail .acts .btn.primary{width:auto;min-width:48px;padding:0 14px}
+  .prof.peek .detail .stats,.prof.peek .detail .badge{display:none}
+  .prof.peek{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .prof.half .detail .stats,.prof.full .detail .stats{display:grid}
+  .prof.half .detail .sum,.prof.full .detail .sum{display:none}
+  .prof.half .detail,.prof.full .detail{grid-template-columns:1fr}
+  .prof.half .detail .acts,.prof.full .detail .acts{grid-row:auto}
+  #prof,.hint{height:150px}
+  .prof.full #prof{height:220px}
+  .prof.half .splits,.prof.half .dlhelp:not([open]){display:none}
+  .splits summary,.dlhelp summary{min-height:48px}
+  .prof.full .tw{max-height:none}
+  .row{min-height:60px}
+  .legend summary{min-height:44px}
+  .linkbtn,.dh button{min-height:44px}
+  .grab{height:36px}
+  .side{top:6%}
+  .side-head{position:sticky;top:0;z-index:3;background:var(--panel)}
+}
+@media (max-width:370px){.detail .acts{grid-template-columns:repeat(4,1fr)}.detail .acts .btn.primary{grid-column:1/-1}.detail .stats{grid-template-columns:repeat(2,1fr)}.prof.peek .detail .acts .btn.primary{grid-column:auto}}
 @media (max-height:560px) and (min-width:821px){#prof,.hint{height:110px}}
 @media (max-width:360px){.tog{padding:0 8px;gap:4px;font-size:12px}.ctl.tl{gap:4px;right:56px;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.side{transition:none}}
@@ -287,11 +355,12 @@ button{cursor:pointer}
       <canvas id="map" tabindex="0" role="application" aria-label="Trail route map. Drag to pan, scroll to zoom. Arrow keys pan, plus and minus zoom, zero fits all routes."></canvas>
       <canvas id="over" aria-hidden="true"></canvas>
       <div class="ctl tl">
-        <button class="tog fab" id="openList" type="button"><span aria-hidden="true">☰</span> Routes</button>
-        <button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span><span id="tBaseT">Map</span></button>
-        <button class="tog" id="tPoi" type="button" aria-pressed="true"><span class="sw"></span>Landmarks</button>
+        <button class="tog fab" id="openList" type="button"><span aria-hidden="true">☰</span><span class="pl" id="pl">Routes</span></button>
+        <div class="lyr" id="lyr"><button class="tog" id="tBase" type="button" aria-pressed="true"><span class="sw"></span><span id="tBaseT">Map</span></button>
+        <button class="tog" id="tPoi" type="button" aria-pressed="true"><span class="sw"></span>Landmarks</button></div>
       </div>
       <div class="ctl tr">
+        <button class="ibtn only-m" id="layersBtn" type="button" aria-label="Map layers" aria-expanded="false" aria-controls="lyr"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
         <button class="ibtn" id="zin" type="button" aria-label="Zoom in">+</button>
         <button class="ibtn" id="zout" type="button" aria-label="Zoom out">−</button>
         <button class="ibtn" id="zall" type="button" aria-label="Fit all routes" title="Fit all" style="font-size:15px">⤢</button>
@@ -628,8 +697,8 @@ function boundsAll(){
 }
 function fit(b,pad=60,animate=true){
   const w=Math.max(100,b[2]-b[0]),h=Math.max(100,b[3]-b[1]);
-  const ppm=Math.min((S.w-pad*2)/w,(S.h-pad*2)/h);
-  setView({cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2,ppm:Math.max(0.012,Math.min(1.8,ppm))},animate);
+  const pb=S.padB||0,ppm=Math.max(0.012,Math.min(1.8,Math.min((S.w-pad*2)/w,(S.h-pb-pad*2)/h)));
+  setView({cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2+pb/(2*ppm),ppm},animate);
 }
 function zoomAt(f,px,py){
   const v=S.view,np=Math.max(0.012,Math.min(1.8,v.ppm*f));if(np===v.ppm)return;
@@ -680,6 +749,7 @@ cv.addEventListener('pointermove',e=>{
 });
 /* Pan and zoom reuse a bitmap of the last full render (moved and scaled) and re-render crisply when input pauses. */
 function snapBegin(){
+  S.selFit=false;
   if(snapView)return;
   snap=snap||document.createElement('canvas');snap.width=cv.width;snap.height=cv.height;snap.getContext('2d').drawImage(cv,0,0);
   snapView={cx:S.view.cx,cy:S.view.cy,ppm:S.view.ppm};
@@ -886,12 +956,13 @@ function renderDetail(){
   if(!t){box.innerHTML='';pc.style.display='none';let h=$('hintbox');if(!h){h=document.createElement('div');h.id='hintbox';h.className='hint';pc.after(h)}h.textContent='Pick a route from the list or click its line on the map to see its elevation profile.';h.style.display='';return}
   const h=$('hintbox');if(h)h.style.display='none';pc.style.display='';
   const g=GBY[t.group];
-  box.innerHTML=`<div class="detail"><div class="t"><span class="badge" style="--c:${gcol(t.group)}">${g.label}</span><h2></h2></div>
+  box.innerHTML=`<div class="detail"><div class="t"><span class="badge" style="--c:${gcol(t.group)}">${g.label}</span><h2></h2><p class="sum"></p></div>
   <dl class="stats"><div><dt title="${t.official?'Figure from the source':'Computed from the GPX points'}">Distance${t.official?' *':''}</dt><dd>${km(t.dist)}</dd></div><div><dt>Climb</dt><dd>+${fmt(t.gain)} m</dd></div><div><dt>Descent</dt><dd>−${fmt(t.loss)} m</dd></div><div><dt>Highest</dt><dd>${fmt(t.max)} m</dd></div><div><dt>Lowest</dt><dd>${fmt(t.min)} m</dd></div></dl>
-  <div class="acts"><button class="btn" id="bFit" type="button">Focus route</button><a class="btn primary" id="bGpx" href="gpx/${esc(t.id)}.gpx" download="${fileSlug(t.name)}.gpx" title="Download this route as GPX (simplified, 4 to 8 m tolerance)">⬇ Download GPX</a>${canShareFiles()?'<button class="btn" id="bShare" type="button">Open in app</button>':''}<button class="btn" id="bCopy" type="button">Copy link</button><a class="btn" href="${t.src}" target="_blank" rel="noopener" title="Source page: ${esc(t.by)}">Source ↗</a></div>
+  <div class="acts"><a class="btn primary" id="bGpx" href="gpx/${esc(t.id)}.gpx" download="${fileSlug(t.name)}.gpx" title="Download this route as GPX (simplified, 4 to 8 m tolerance)"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span class="lb"><span class="da">⬇ </span>Download<span class="gp"> GPX</span></span></a><button class="btn" id="bFit" type="button" aria-label="Focus route" title="Focus route"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span class="lb">Focus route</span></button>${canShareFiles()?'<button class="btn" id="bShare" type="button" aria-label="Open in app" title="Open in app"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg><span class="lb">Open in app</span></button>':''}<button class="btn" id="bCopy" type="button" aria-label="Copy link" title="Copy link"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span class="lb">Copy link</span></button><a class="btn" href="${t.src}" target="_blank" rel="noopener" aria-label="Source page: ${esc(t.by)}" title="Source page: ${esc(t.by)}"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="lb">Source ↗</span></a></div>
   ${dlHelp(t)}
   ${splitsHtml(t)}</div>`;
   box.querySelector('h2').textContent=t.name;
+  box.querySelector('.sum').textContent=`${km(t.dist)} · +${fmt(t.gain)} m`;
   $('bFit').onclick=()=>{S.userMoved=true;fit(t.box,70)};
   $('bGpx').onclick=()=>{toast('Downloading '+fileSlug(t.name)+'.gpx …');if(IN_APP)$('dlhelp').open=true};
   $('bCopy').onclick=()=>copyLink(t);
@@ -904,7 +975,7 @@ function renderDetail(){
     const go=()=>{const k=+tr.dataset.k;S.kmSel=S.kmSel===k?null:k;sp.querySelectorAll('tbody tr').forEach(r=>r.setAttribute('aria-selected',String(+r.dataset.k===S.kmSel)));drawProfile();draw()};
     tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};
   });
-  sizeProfile();drawProfile();
+  sizeProfile();drawProfile();measureSheet();
 }
 function gpxOf(t){
   const x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1033,7 +1104,7 @@ function select(id,doFit){
   if(t&&!t.prof)buildProfile(t);
   renderDetail();renderLegend();renderList();draw();
   const cur=$('list').querySelector('[aria-current="true"]');if(cur)cur.scrollIntoView({block:'nearest'});
-  if(t&&doFit){S.userMoved=true;fit(t.box,80)}
+  if(t&&doFit){S.userMoved=true;fit(t.box,80);S.selFit=true}
   try{const h=id?'#'+id:'';if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}catch(_){}
   $('live').textContent=t?`${t.name}, ${km(t.dist)}, climbs ${t.gain} meters`:'No route selected';
 }
@@ -1045,9 +1116,17 @@ function bindToggle(id,key){const b=$(id);b.onclick=()=>{S[key]=!S[key];b.setAtt
 bindToggle('tPoi','poi');
 const BM=['Map','Map: muted','Map: off'];
 $('tBase').onclick=()=>{S.baseMode=(S.baseMode+1)%3;S.base=S.baseMode<2;$('tBaseT').textContent=BM[S.baseMode];$('tBase').setAttribute('aria-pressed',String(S.baseMode<2));$('attr').hidden=!S.base;draw()};
+function measureSheet(){
+  const sec=$('profsec'),root=document.documentElement.style;
+  if(!mobile()){S.padB=0;root.removeProperty('--sh');return}
+  S.padB=Math.min(Math.round(sec.getBoundingClientRect().height),Math.round(innerHeight*.6));
+  root.setProperty('--sh',S.padB+'px');
+}
 function setSheet(s){
-  S.sheet=s;const sec=$('profsec');sec.classList.toggle('peek',s==='peek');sec.classList.toggle('full',s==='full');$('grab').setAttribute('aria-expanded',String(s!=='peek'));
-  requestAnimationFrame(()=>{sizeProfile();drawProfile()});
+  S.sheet=s;const sec=$('profsec');sec.classList.toggle('peek',s==='peek');sec.classList.toggle('half',s==='half');sec.classList.toggle('full',s==='full');$('grab').setAttribute('aria-expanded',String(s!=='peek'));
+  measureSheet();
+  if(S.sel&&S.selFit&&S.by[S.sel])fit(S.by[S.sel].box,80);
+  requestAnimationFrame(()=>{sizeProfile();drawProfile();measureSheet()});
 }
 {
   const g=$('grab'),order=['peek','half','full'];let y0=null,moved=false;
@@ -1059,7 +1138,10 @@ function setSheet(s){
 }
 $('q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 $('sort').addEventListener('change',e=>{S.sort=e.target.value;renderList()});
-$('openList').onclick=()=>{$('side').classList.add('open');$('closeList').focus()};
+{const lb=$('layersBtn'),ly=$('lyr');const setL=o=>{ly.classList.toggle('open',o);lb.setAttribute('aria-expanded',String(o))};
+  lb.onclick=e=>{e.stopPropagation();setL(!ly.classList.contains('open'))};ly.addEventListener('pointerdown',e=>e.stopPropagation());
+  document.addEventListener('pointerdown',()=>setL(false));cv.addEventListener('pointerdown',()=>setL(false))}
+$('openList').onclick=()=>{$('side').classList.add('open');$('lyr').classList.remove('open');$('layersBtn').setAttribute('aria-expanded','false');if(mobile())setTimeout(()=>{try{$('q').focus({preventScroll:true})}catch(e){}},260);else $('closeList').focus()};
 $('closeList').onclick=()=>{$('side').classList.remove('open');$('openList').focus()};
 document.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
@@ -1078,7 +1160,8 @@ $('home').addEventListener('click',e=>{
 {const at=$('attr'),ab=$('attrB');let atm=0;const setA=o=>{at.classList.toggle('open',o);ab.setAttribute('aria-expanded',String(o));clearTimeout(atm);if(o)atm=setTimeout(()=>setA(false),7000)};
  ab.addEventListener('click',e=>{e.stopPropagation();setA(!at.classList.contains('open'))});cv.addEventListener('pointerdown',()=>{if(at.classList.contains('open'))setA(false)})}
 addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==(S.sel||'')&&(S.by[id]||!id))select(id||null,!!id)});
-new ResizeObserver(()=>{resize();sizeProfile();drawProfile()}).observe(wrap);
+new ResizeObserver(()=>{measureSheet();resize();sizeProfile();drawProfile()}).observe(wrap);
+new ResizeObserver(()=>{if(mobile()){const o=S.padB;measureSheet();if(o!==S.padB)draw()}}).observe($('profsec'));
 new ResizeObserver(()=>{sizeProfile();drawProfile()}).observe(pc);
 function themeChanged(){readColors();renderChips();renderLegend();renderList();renderDetail();draw();drawProfile()}
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',themeChanged);
@@ -1086,18 +1169,19 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217q';
+const DATA_V='20261217s';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 Promise.all([fetch('tracks.json?v='+DATA_V).then(r=>r.json()),fetch('basemap.json?v='+DATA_V).then(r=>r.json()).catch(()=>({}))]).then(([tracks,bm])=>{
   Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}}); /* images load when the zoom level needs them */
   S.tracks=tracks;tracks.forEach(t=>{prep(t);S.by[t.id]=t});
+  $('pl').textContent=mobile()?`Search ${tracks.length} routes`:'Routes';
   $('sub').textContent=`${tracks.length} routes · ${POIS.length} landmarks · Babakan Madang, Bogor`;
   const b=boundsAll();fitBox={b,pad:50};
   resize();fit(b,50,false);
   if(S.h<560||S.w<760)$('legend').open=false;
   renderChips();renderFilters();
   const h=location.hash.slice(1),id0=S.by[h]?h:'abahdonny-paniisan';select(id0);
-  if(mobile())setSheet('peek');
+  if(mobile())setSheet('peek');else measureSheet();
   $('fdet').open=!mobile();
   {const tp=$('tip1');let seen=false;try{seen=!!localStorage.getItem('gtrs-tip')}catch(e){}
    if(!seen){tp.hidden=false;let tm=0;const close=()=>{clearTimeout(tm);tp.hidden=true;try{localStorage.setItem('gtrs-tip','1')}catch(e){}};
