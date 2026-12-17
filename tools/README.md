@@ -11,3 +11,9 @@ Raw inputs came from the sources listed in the README (Sentul Ultra GPX pages, T
 
 - `make_dark_and_z12.py`: builds `base12.webp` and the pre-darkened `base*-dark.webp` images from the stitched basemap (run after `make_basemap_tiles.py`; needs Pillow and numpy).
 - `make_wide_tiles.py`: builds the wide low-resolution layers `base10.webp` and `base11.webp` (about 130 OpenTopoMap tiles, fetched slowly). Run it before `make_dark_and_z12.py`.
+
+## Daily tools
+
+- `node tools/check.mjs [--live] [--quick] [--shots]`: headless smoke test (no dependencies, needs Chrome or Edge). Checks data and GPX files, opens every route, filters and edge cases, speed, phone layouts at 412 and 320 px, the first-run tip, and page errors. Prints one line per suite and only the failures.
+- `python tools/bump.py [--counts] [--gpx] [--dry]`: new cache version in `index.html` and `sw.js`; `--counts` syncs the route count in the README and meta tags; `--gpx` regenerates the GPX files.
+- `tools/ship.sh "message" [marker]`: commit, push and wait until the new version is live (default marker: the current version). Prints `live after Ns`.
