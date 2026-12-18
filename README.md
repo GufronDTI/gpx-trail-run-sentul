@@ -1,6 +1,6 @@
 # GPX Trail Run Sentul
 
-A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 87 GPX tracks on a topographic map, with elevation profiles, 1 km markers, per-km splits and a GPX download for each route.
+A viewer for trail run routes in the Sentul hills (Babakan Madang, Bogor): 91 GPX tracks on a topographic map, with elevation profiles, 1 km markers, per-km splits and a GPX download for each route.
 
 Live site: https://gufrondti.github.io/gpx-trail-run-sentul/
 
@@ -13,7 +13,7 @@ Run it locally: double-click `Run-GPX-Trail-Run-Sentul.bat` (needs Python), then
 | Group | Contents |
 |---|---|
 | From Abah Donny | Two Sentul Ultra GPX files that start at the foot of the Abah Donny climb |
-| Events and official courses | SGP100 2025 and 2026, UI Trail Race 2024 and 2025 (including the official ITRA 21K and 42K), Lintas Sentul 2026, Midnite Trail Run 2025, DigiTrail Camp 2026, Sentul Pandemic Ultra (SPU100, SPU70 and 7 segments), GP100 2025 25K and GP100 2026 7K to 150K (Gede Pangrango, outside Sentul) |
+| Events and official courses | SGP100 2025 and 2026, UI Trail Race 2024 and 2025 (including the official ITRA 21K and 42K), Lintas Sentul 2026 and 2027 (5K to 50K, from the organizer's own GPX files), Midnite Trail Run 2025, DigiTrail Camp 2026, Sentul Pandemic Ultra (SPU100, SPU70 and 7 segments), GP100 2025 25K and GP100 2026 7K to 150K (Gede Pangrango, outside Sentul) |
 | Sentul Ultra training and network | 24 trail segments and 6 training routes from 10K to 35K |
 | Community recordings | Komoot, Wikiloc, Gaia GPS (Cisadon and Rawa Gede area) and two GPX files that @agus_tom shares openly on Threads |
 

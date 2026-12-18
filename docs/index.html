@@ -5,14 +5,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231d232a%27/%3E%3Cpath d=%27M5 23l7-10 5 6 4-5 6 9z%27 fill=%27%23f1f4f2%27/%3E%3Ccircle cx=%2723%27 cy=%279%27 r=%273%27 fill=%27%23d4691a%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GPX Trail Run Sentul</title>
-<meta name="description" content="Interactive map of 87 GPX trail run routes in the Sentul hills near Bogor: event courses (SGP100, UI Trail Race, Lintas Sentul, Sentul Pandemic Ultra), Sentul Ultra training routes and community recordings, with elevation profiles, 1 km markers, per-km splits and GPX download.">
+<meta name="description" content="Interactive map of 91 GPX trail run routes in the Sentul hills near Bogor: event courses (SGP100, UI Trail Race, Lintas Sentul, Sentul Pandemic Ultra), Sentul Ultra training routes and community recordings, with elevation profiles, 1 km markers, per-km splits and GPX download.">
 <meta property="og:title" content="GPX Trail Run Sentul">
-<meta property="og:description" content="87 trail run routes around Abah Donny, Gunung Pancar, Cisadon and Rawa Gede on a topographic map. Elevation profile, 1 km markers, GPX download.">
+<meta property="og:description" content="91 trail run routes around Abah Donny, Gunung Pancar, Cisadon and Rawa Gede on a topographic map. Elevation profile, 1 km markers, GPX download.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://gufrondti.github.io/gpx-trail-run-sentul/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="tracks.json?v=20261217w" as="fetch" crossorigin>
-<link rel="preload" href="basemap.json?v=20261217w" as="fetch" crossorigin>
+<link rel="preload" href="tracks.json?v=20261218a" as="fetch" crossorigin>
+<link rel="preload" href="basemap.json?v=20261218a" as="fetch" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/BarlowSemiCondensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -345,7 +345,7 @@ button{cursor:pointer}
     <details class="about" id="about"><summary>About, sources and disclaimer</summary><div class="ab">
       <p>Trail conditions change (stream crossings, fallen trees, closures). Check them before you run, and do not rely on a downloaded track as your only navigation. Tracks are simplified (4 to 8 m tolerance). Distance and climb for event (ITRA), Komoot and Gaia routes use the source's figures; the rest are computed from the GPX points. Data compiled 2026-12-17.</p>
       <p>Anonymous visit counts use Cloudflare Web Analytics (no cookies, no tracking of individual visitors).</p>
-      <p>Sources: <a href="https://www.sentulultratrailrunningacademy.com/gpxroutes.php" target="_blank" rel="noopener">Sentul Ultra</a>, <a href="https://tracedetrail.fr/en/event/sentul-gede-pangrango-100-ultra-2026" target="_blank" rel="noopener">TraceDeTrail</a> (ITRA), <a href="https://fonesport.id/GP100-2025/course-map" target="_blank" rel="noopener">F-One Sport</a>, <a href="https://www.threads.com/@anggriawan_s/post/DSj1FF7ERs3/" target="_blank" rel="noopener">UI Trail Race (Threads)</a>, <a href="https://www.komoot.com/highlight/7230055" target="_blank" rel="noopener">Komoot</a>, <a href="https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur" target="_blank" rel="noopener">Wikiloc</a>, <a href="https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/" target="_blank" rel="noopener">Gaia GPS</a>, Threads @agus_tom.</p>
+      <p>Sources: <a href="https://www.sentulultratrailrunningacademy.com/gpxroutes.php" target="_blank" rel="noopener">Sentul Ultra</a>, <a href="https://www.lintasentul.com/home" target="_blank" rel="noopener">Lintas Sentul</a>, <a href="https://tracedetrail.fr/en/event/sentul-gede-pangrango-100-ultra-2026" target="_blank" rel="noopener">TraceDeTrail</a> (ITRA), <a href="https://fonesport.id/GP100-2025/course-map" target="_blank" rel="noopener">F-One Sport</a>, <a href="https://www.threads.com/@anggriawan_s/post/DSj1FF7ERs3/" target="_blank" rel="noopener">UI Trail Race (Threads)</a>, <a href="https://www.komoot.com/highlight/7230055" target="_blank" rel="noopener">Komoot</a>, <a href="https://www.wikiloc.com/trails/trail-running/indonesia/west-java/tegalluhur" target="_blank" rel="noopener">Wikiloc</a>, <a href="https://www.gaiagps.com/hike/531438/cisadon-trail-and-cisadon-trail2/" target="_blank" rel="noopener">Gaia GPS</a>, Threads @agus_tom.</p>
       <p>Tracks recorded by other people belong to them. <a href="https://github.com/GufronDTI/gpx-trail-run-sentul/issues/new?title=Route%20report" target="_blank" rel="noopener">Report or request removal of a route</a> · <a href="https://github.com/GufronDTI/gpx-trail-run-sentul" target="_blank" rel="noopener">Source code</a></p>
     </div></details>
     
@@ -1187,7 +1187,7 @@ new MutationObserver(themeChanged).observe(document.documentElement,{attributes:
 
 /* ---------- start ---------- */
 readColors();
-const DATA_V='20261217w';
+const DATA_V='20261218a';
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{pbaseKey='';drawProfile();draw()});
 function loadBasemap(n){
   fetch('basemap.json?v='+DATA_V).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(bm=>{Object.entries(bm).forEach(([z,b])=>{BASE[z]={...b,img:null}});draw()})
